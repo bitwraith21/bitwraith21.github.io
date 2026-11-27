@@ -12,29 +12,29 @@ import {
   prefersReducedMotion,
   fitCamera,
   damp,
-} from "./stage.js";
-import { paintPhotoTile, paintSpreadsheet, roundedRect } from "./textures.js";
+} from "./stage.js?v=20261127-theme";
+import { paintPhotoTile, paintSpreadsheet, roundedRect } from "./textures.js?v=20261127-theme";
 
 function paintFormulaPlaque(ctx, width, height) {
   ctx.clearRect(0, 0, width, height);
   roundedRect(ctx, 2, 2, width - 4, height - 4, 44);
-  ctx.fillStyle = "rgba(8,14,10,0.92)";
+  ctx.fillStyle = "rgba(4,6,20,0.94)";
   ctx.fill();
-  ctx.strokeStyle = "rgba(120,231,180,0.44)";
+  ctx.strokeStyle = "rgba(181,160,255,0.46)";
   ctx.lineWidth = 3;
   ctx.stroke();
 
-  ctx.fillStyle = "rgba(120,231,180,0.72)";
+  ctx.fillStyle = "rgba(181,160,255,0.74)";
   ctx.font = '500 23px "SFMono-Regular", Consolas, monospace';
   ctx.letterSpacing = "3px";
   ctx.textBaseline = "middle";
   ctx.fillText("CELL B2 / LOCAL PATH", 44, 52);
 
-  ctx.fillStyle = "#78e7b4";
+  ctx.fillStyle = "#b5a0ff";
   ctx.font = '500 48px "SFMono-Regular", Consolas, monospace';
   ctx.fillText("=IMAGELOCAL(A2)", 44, 123);
 
-  ctx.fillStyle = "rgba(241,239,231,0.52)";
+  ctx.fillStyle = "rgba(231,241,255,0.54)";
   ctx.font = '400 24px "SFMono-Regular", Consolas, monospace';
   ctx.fillText("→ C:\\Photos\\coast.jpg", 486, 125);
 }
@@ -46,7 +46,7 @@ if (canvas) {
     fov: 31,
     camera: [0, 0.1, 9],
     target: [0, 0.1, 0],
-    accent: 0x78e7b4,
+    accent: 0xb5a0ff,
     exposure: 1.02,
     maxDragX: 0.38,
     maxDragY: 0.2,
@@ -56,14 +56,14 @@ if (canvas) {
     const sceneRoot = new THREE.Group();
     stage.root.add(sceneRoot);
 
-    const glow = makeGlowSprite(0x78e7b4, 8.4, 0.08);
+    const glow = makeGlowSprite(0xb5a0ff, 8.4, 0.08);
     glow.position.set(0.4, 0.5, -2.1);
     stage.scene.add(glow);
 
     const outline = new THREE.Mesh(
       roundedBox(7.15, 4.95, 0.025, 0.14, 3),
       new THREE.MeshBasicMaterial({
-        color: 0x8b8e83,
+        color: 0x8b96ad,
         transparent: true,
         opacity: 0.09,
         toneMapped: false,
@@ -79,7 +79,7 @@ if (canvas) {
     sceneRoot.add(boardGroup);
 
     const boardMaterial = new THREE.MeshStandardMaterial({
-      color: 0xece7da,
+      color: 0xe4e9f4,
       metalness: 0.06,
       roughness: 0.64,
       envMapIntensity: 0.85,
@@ -87,7 +87,7 @@ if (canvas) {
 
     const chromeEdge = new THREE.Mesh(
       roundedBox(6.62, 4.38, 0.14, 0.1, 4),
-      makeChrome(0x9e9a8f, 0.3)
+      makeChrome(0x9eabc2, 0.3)
     );
     chromeEdge.position.z = -0.07;
     boardGroup.add(chromeEdge);
@@ -118,7 +118,7 @@ if (canvas) {
     // Cell selection outline.
     const selection = new THREE.Group();
     const selectionMaterial = new THREE.MeshBasicMaterial({
-      color: 0x4fb783,
+      color: 0x7050e8,
       transparent: true,
       opacity: 0.92,
       toneMapped: false,
@@ -165,7 +165,7 @@ if (canvas) {
     // A fine grid floats behind the sheet.
     const grid = new THREE.Group();
     const gridMaterial = new THREE.LineBasicMaterial({
-      color: 0xb5b9a9,
+      color: 0xaab8d2,
       transparent: true,
       opacity: 0.075,
     });
@@ -226,7 +226,7 @@ if (canvas) {
     let recalcCount = 0;
 
     const frameMaterial = new THREE.MeshStandardMaterial({
-      color: 0xf1ede1,
+      color: 0xe9eef9,
       metalness: 0.08,
       roughness: 0.5,
       envMapIntensity: 0.9,
@@ -268,7 +268,7 @@ if (canvas) {
       const accentRule = new THREE.Mesh(
         new THREE.PlaneGeometry(spec.width - 0.085, 0.012),
         new THREE.MeshBasicMaterial({
-          color: 0x78e7b4,
+          color: 0xb5a0ff,
           transparent: true,
           opacity: 0.8,
           toneMapped: false,
@@ -277,7 +277,7 @@ if (canvas) {
       accentRule.position.set(0, -spec.height / 2 + 0.06, 0.029);
       card.add(accentRule);
 
-      const cardGlow = makeGlowSprite(0x78e7b4, spec.width * 2.2, 0.1);
+      const cardGlow = makeGlowSprite(0xb5a0ff, spec.width * 2.2, 0.1);
       cardGlow.position.z = -0.25;
       card.add(cardGlow);
       card.userData.glow = cardGlow;
@@ -290,7 +290,7 @@ if (canvas) {
       const tether = new THREE.Line(
         tetherGeometry,
         new THREE.LineBasicMaterial({
-          color: 0x78e7b4,
+          color: 0xb5a0ff,
           transparent: true,
           opacity: 0.16,
           toneMapped: false,
@@ -312,7 +312,7 @@ if (canvas) {
       const marker = new THREE.Mesh(
         new THREE.PlaneGeometry(0.34, 0.16),
         new THREE.MeshBasicMaterial({
-          color: 0x78e7b4,
+          color: 0xb5a0ff,
           transparent: true,
           opacity: 0.17,
           toneMapped: false,
@@ -338,7 +338,7 @@ if (canvas) {
 
     const plaqueFrame = new THREE.Mesh(
       roundedBox(4.16, 0.96, 0.1, 0.08, 4),
-      makeMatte(0x0a0e0b, 0.62)
+      makeMatte(0x070b16, 0.62)
     );
     formulaPlaque.add(plaqueFrame);
 
@@ -349,16 +349,16 @@ if (canvas) {
     plaque.position.z = 0.058;
     formulaPlaque.add(plaque);
 
-    const plaqueGlow = makeGlowSprite(0x78e7b4, 2.3, 0.12);
+    const plaqueGlow = makeGlowSprite(0xb5a0ff, 2.3, 0.12);
     plaqueGlow.position.z = -0.3;
     formulaPlaque.add(plaqueGlow);
 
     const floatingCubes = [];
     const cubeMaterial = new THREE.MeshStandardMaterial({
-      color: 0x8ce8bf,
+      color: 0xb6a4ff,
       metalness: 0.45,
       roughness: 0.28,
-      emissive: 0x0a4a2f,
+      emissive: 0x22166b,
       emissiveIntensity: 0.55,
     });
 

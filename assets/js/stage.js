@@ -163,7 +163,7 @@ export function createDust(count = 80, spread = 7) {
   geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
 
   const material = new THREE.PointsMaterial({
-    color: 0xd9d7cc,
+    color: 0xd9e6ff,
     size: 0.018,
     transparent: true,
     opacity: 0.44,
@@ -175,7 +175,7 @@ export function createDust(count = 80, spread = 7) {
   return new THREE.Points(geometry, material);
 }
 
-export function makeChrome(color = 0xdedbd1, roughness = 0.16) {
+export function makeChrome(color = 0xdfe8f7, roughness = 0.16) {
   return new THREE.MeshStandardMaterial({
     color,
     metalness: 1,
@@ -184,7 +184,7 @@ export function makeChrome(color = 0xdedbd1, roughness = 0.16) {
   });
 }
 
-export function makeDarkMetal(color = 0x151714, roughness = 0.26) {
+export function makeDarkMetal(color = 0x0b0d18, roughness = 0.26) {
   return new THREE.MeshStandardMaterial({
     color,
     metalness: 0.84,
@@ -193,7 +193,7 @@ export function makeDarkMetal(color = 0x151714, roughness = 0.26) {
   });
 }
 
-export function makeMatte(color = 0x10120f, roughness = 0.72) {
+export function makeMatte(color = 0x080a14, roughness = 0.72) {
   return new THREE.MeshStandardMaterial({
     color,
     metalness: 0.12,
@@ -275,7 +275,7 @@ export function createStage(canvas, options = {}) {
   const root = new THREE.Group();
   scene.add(root);
 
-  const accentColor = new THREE.Color(options.accent ?? 0xd7ff61);
+  const accentColor = new THREE.Color(options.accent ?? 0x5ee7ff);
 
   try {
     const pmrem = new THREE.PMREMGenerator(renderer);
@@ -289,22 +289,22 @@ export function createStage(canvas, options = {}) {
     // Lighting falls back to the scene lights below.
   }
 
-  const hemi = new THREE.HemisphereLight(0xfff6e8, 0x080907, 0.92);
+  const hemi = new THREE.HemisphereLight(0xe7f1ff, 0x02030b, 0.9);
   scene.add(hemi);
 
-  const key = new THREE.DirectionalLight(0xfff3e2, 2.1);
+  const key = new THREE.DirectionalLight(0xeaf3ff, 2.15);
   key.position.set(4.5, 6.5, 6);
   scene.add(key);
 
-  const fill = new THREE.DirectionalLight(0xb7c4ff, 0.7);
+  const fill = new THREE.DirectionalLight(0x8fb0ff, 0.8);
   fill.position.set(-6, 1.5, 3.5);
   scene.add(fill);
 
-  const rim = new THREE.PointLight(accentColor, 28, 13, 2);
+  const rim = new THREE.PointLight(accentColor, 30, 13, 2);
   rim.position.set(-2.6, 2.2, 2.4);
   scene.add(rim);
 
-  const under = new THREE.PointLight(0x7b86ff, 12, 10, 2);
+  const under = new THREE.PointLight(0x6d46ff, 16, 10, 2);
   under.position.set(3.2, -2.5, 2);
   scene.add(under);
 

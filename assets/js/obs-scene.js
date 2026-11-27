@@ -13,8 +13,8 @@ import {
   prefersReducedMotion,
   fitCamera,
   damp,
-} from "./stage.js";
-import { paintBroadcast } from "./textures.js";
+} from "./stage.js?v=20261127-theme";
+import { paintBroadcast } from "./textures.js?v=20261127-theme";
 
 const canvas = document.querySelector("[data-obs-scene]");
 
@@ -23,7 +23,7 @@ if (canvas) {
     fov: 32,
     camera: [0, 0.2, 9],
     target: [0, 0, 0],
-    accent: 0xff7a50,
+    accent: 0x7a9cff,
     exposure: 1.14,
     maxDragX: 0.42,
     maxDragY: 0.18,
@@ -33,14 +33,14 @@ if (canvas) {
     const sceneRoot = new THREE.Group();
     stage.root.add(sceneRoot);
 
-    const backgroundGlow = makeGlowSprite(0xff6d3e, 7.4, 0.12);
+    const backgroundGlow = makeGlowSprite(0x6d46ff, 7.4, 0.12);
     backgroundGlow.position.set(0.9, 0.3, -2.2);
     stage.scene.add(backgroundGlow);
 
     const halo = new THREE.Mesh(
       new THREE.TorusGeometry(3.8, 0.0035, 6, 180),
       new THREE.MeshBasicMaterial({
-        color: 0xd9d4c8,
+        color: 0xd5e0f2,
         transparent: true,
         opacity: 0.12,
         toneMapped: false,
@@ -52,7 +52,7 @@ if (canvas) {
 
     const backSlats = new THREE.Group();
     const slatMaterial = new THREE.MeshBasicMaterial({
-      color: 0xf1efe7,
+      color: 0xdce9ff,
       transparent: true,
       opacity: 0.07,
       toneMapped: false,
@@ -78,14 +78,14 @@ if (canvas) {
 
     const chromeRim = new THREE.Mesh(
       roundedBox(4.9, 3.0, 0.17, 0.11, 5),
-      makeChrome(0xc7c3b9, 0.2)
+      makeChrome(0xcfd9eb, 0.2)
     );
     chromeRim.position.z = -0.06;
     monitor.add(chromeRim);
 
     const monitorBody = new THREE.Mesh(
       roundedBox(4.76, 2.88, 0.18, 0.09, 5),
-      makeDarkMetal(0x0d0f0c, 0.31)
+      makeDarkMetal(0x080c1d, 0.31)
     );
     monitor.add(monitorBody);
 
@@ -106,7 +106,7 @@ if (canvas) {
     const screenReflection = new THREE.Mesh(
       new THREE.PlaneGeometry(4.47, 2.51),
       new THREE.MeshPhysicalMaterial({
-        color: 0x1b211d,
+        color: 0x0a1222,
         metalness: 0.15,
         roughness: 0.12,
         transparent: true,
@@ -122,7 +122,7 @@ if (canvas) {
     const flash = new THREE.Mesh(
       new THREE.PlaneGeometry(4.47, 2.51),
       new THREE.MeshBasicMaterial({
-        color: 0xfff1e7,
+        color: 0xdceaff,
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -132,13 +132,13 @@ if (canvas) {
     flash.position.set(0, 0.01, 0.114);
     monitor.add(flash);
 
-    const screenGlow = makeGlowSprite(0xff7a50, 5.8, 0.18);
+    const screenGlow = makeGlowSprite(0x5e7dff, 5.8, 0.18);
     screenGlow.position.set(0, 0.2, -0.7);
     monitor.add(screenGlow);
 
     // Corner registration ticks.
     const tickMaterial = new THREE.MeshBasicMaterial({
-      color: 0xffb499,
+      color: 0x9cc5ff,
       transparent: true,
       opacity: 0.72,
       toneMapped: false,
@@ -160,7 +160,7 @@ if (canvas) {
 
     const monitorFoot = new THREE.Mesh(
       roundedBox(1.2, 0.16, 0.4, 0.05, 3),
-      makeChrome(0x928e84, 0.32)
+      makeChrome(0x8e9bb2, 0.32)
     );
     monitorFoot.position.set(0, -1.52, -0.18);
     monitor.add(monitorFoot);
@@ -178,20 +178,20 @@ if (canvas) {
 
     const cameraBody = new THREE.Mesh(
       roundedBox(1.18, 0.66, 0.75, 0.12, 4),
-      makeDarkMetal(0x111410, 0.28)
+      makeDarkMetal(0x080d1c, 0.28)
     );
     cameraRig.add(cameraBody);
 
     const cameraTop = new THREE.Mesh(
       roundedBox(0.66, 0.1, 0.42, 0.05, 3),
-      makeChrome(0xaeaba2, 0.3)
+      makeChrome(0xaebbd2, 0.3)
     );
     cameraTop.position.set(0, 0.36, -0.05);
     cameraRig.add(cameraTop);
 
     const lensBarrel = new THREE.Mesh(
       new THREE.CylinderGeometry(0.29, 0.25, 0.48, 56),
-      makeDarkMetal(0x090b09, 0.22)
+      makeDarkMetal(0x040811, 0.22)
     );
     lensBarrel.rotation.x = Math.PI / 2;
     lensBarrel.position.set(0, 0.01, 0.55);
@@ -199,7 +199,7 @@ if (canvas) {
 
     const lensRim = new THREE.Mesh(
       new THREE.TorusGeometry(0.25, 0.035, 16, 72),
-      makeChrome(0xd6d2c8, 0.13)
+      makeChrome(0xd2deee, 0.13)
     );
     lensRim.position.set(0, 0.01, 0.795);
     cameraRig.add(lensRim);
@@ -207,7 +207,7 @@ if (canvas) {
     const lensGlass = new THREE.Mesh(
       new THREE.SphereGeometry(0.21, 40, 26),
       new THREE.MeshPhysicalMaterial({
-        color: 0x07111a,
+        color: 0x030817,
         metalness: 0.7,
         roughness: 0.05,
         clearcoat: 1,
@@ -221,7 +221,7 @@ if (canvas) {
     const lensGlint = new THREE.Mesh(
       new THREE.CircleGeometry(0.045, 24),
       new THREE.MeshBasicMaterial({
-        color: 0xffb08e,
+        color: 0xa9d8ff,
         transparent: true,
         opacity: 0.8,
         toneMapped: false,
@@ -233,8 +233,8 @@ if (canvas) {
     const tally = new THREE.Mesh(
       new THREE.SphereGeometry(0.032, 16, 12),
       new THREE.MeshStandardMaterial({
-        color: 0xff5b3d,
-        emissive: 0xff3d15,
+        color: 0x74e7ff,
+        emissive: 0x1b76ff,
         emissiveIntensity: 5,
         toneMapped: false,
       })
@@ -242,7 +242,7 @@ if (canvas) {
     tally.position.set(-0.43, 0.28, 0.34);
     cameraRig.add(tally);
 
-    const cameraGlow = makeGlowSprite(0xff7a50, 1.25, 0.19);
+    const cameraGlow = makeGlowSprite(0x6d8dff, 1.25, 0.19);
     cameraGlow.position.set(0, 0.02, 0.8);
     cameraRig.add(cameraGlow);
 
@@ -260,7 +260,7 @@ if (canvas) {
         7,
         false
       ),
-      makeMatte(0x171813, 0.58)
+      makeMatte(0x0b0e1b, 0.58)
     );
     cameraRig.add(handle);
 
@@ -275,25 +275,25 @@ if (canvas) {
 
     const switcherBase = new THREE.Mesh(
       roundedBox(5.1, 0.55, 0.46, 0.08, 4),
-      makeDarkMetal(0x0b0d0a, 0.38)
+      makeDarkMetal(0x070a16, 0.38)
     );
     switcher.add(switcherBase);
 
     const switcherRim = new THREE.Mesh(
       roundedBox(5.14, 0.58, 0.39, 0.09, 4),
-      makeChrome(0x87847b, 0.3)
+      makeChrome(0x8996ac, 0.3)
     );
     switcherRim.position.z = -0.06;
     switcher.add(switcherRim);
 
     const labelSurface = makeCanvasSurface(512, 72, (ctx, width, height) => {
       ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = "rgba(241,239,231,0.44)";
+      ctx.fillStyle = "rgba(226,239,255,0.46)";
       ctx.font = '500 18px "SFMono-Regular", Consolas, monospace';
       ctx.textBaseline = "middle";
       ctx.letterSpacing = "5px";
       ctx.fillText("PROGRAM / PREVIEW", 18, height / 2);
-      ctx.fillStyle = "#ff7a50";
+      ctx.fillStyle = "#7a9cff";
       ctx.beginPath();
       ctx.arc(width - 52, height / 2, 5, 0, Math.PI * 2);
       ctx.fill();
@@ -307,18 +307,18 @@ if (canvas) {
 
     const keyMaterials = {
       red: new THREE.MeshStandardMaterial({
-        color: 0xff6b48,
+        color: 0x8f7cff,
         metalness: 0.2,
         roughness: 0.3,
-        emissive: 0x7d1e07,
+        emissive: 0x241c64,
         emissiveIntensity: 1.5,
       }),
       bone: new THREE.MeshStandardMaterial({
-        color: 0xe5e0d3,
+        color: 0xdde8f8,
         metalness: 0.2,
         roughness: 0.35,
       }),
-      dark: makeDarkMetal(0x24271f, 0.4),
+      dark: makeDarkMetal(0x171e34, 0.4),
     };
 
     const keyColors = ["red", "bone", "dark", "dark", "dark", "bone"];
@@ -338,7 +338,7 @@ if (canvas) {
     const faderTrack = new THREE.Mesh(
       new THREE.BoxGeometry(0.04, 0.3, 0.02),
       new THREE.MeshBasicMaterial({
-        color: 0xe6e1d5,
+        color: 0xd9e4f5,
         transparent: true,
         opacity: 0.22,
         toneMapped: false,
@@ -349,13 +349,13 @@ if (canvas) {
 
     const faderKnob = new THREE.Mesh(
       roundedBox(0.16, 0.07, 0.1, 0.018, 2),
-      makeChrome(0xd4d0c5, 0.2)
+      makeChrome(0xd3dfef, 0.2)
     );
     faderKnob.position.set(-0.42, 0.11, 0.26);
     fader.add(faderKnob);
     switcher.add(fader);
 
-    const keyGlow = makeGlowSprite(0xff7a50, 0.7, 0.3);
+    const keyGlow = makeGlowSprite(0x8f7cff, 0.7, 0.3);
     keyGlow.position.set(0.5, 0.02, 0.5);
     switcher.add(keyGlow);
 
@@ -370,15 +370,15 @@ if (canvas) {
 
     const meterPanel = new THREE.Mesh(
       roundedBox(0.55, 2.5, 0.18, 0.08, 3),
-      makeDarkMetal(0x10120f, 0.4)
+      makeDarkMetal(0x080c1d, 0.4)
     );
     meters.add(meterPanel);
 
     const meterBars = [];
     const meterMaterials = [
-      new THREE.MeshBasicMaterial({ color: 0xff7a50, toneMapped: false }),
+      new THREE.MeshBasicMaterial({ color: 0x9d8cff, toneMapped: false }),
       new THREE.MeshBasicMaterial({
-        color: 0xf0ece1,
+        color: 0xd7e6ff,
         transparent: true,
         opacity: 0.55,
         toneMapped: false,
@@ -400,7 +400,7 @@ if (canvas) {
 
     const meterTop = new THREE.Mesh(
       new THREE.BoxGeometry(0.4, 0.012, 0.021),
-      new THREE.MeshBasicMaterial({ color: 0xff7a50, toneMapped: false })
+      new THREE.MeshBasicMaterial({ color: 0x9d8cff, toneMapped: false })
     );
     meterTop.position.set(0, 1.15, 0.105);
     meters.add(meterTop);

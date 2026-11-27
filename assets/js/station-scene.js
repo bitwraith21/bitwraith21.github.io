@@ -14,8 +14,8 @@ import {
   prefersReducedMotion,
   fitCamera,
   damp,
-} from "./stage.js";
-import { paintRecordLabel, paintTrackCard } from "./textures.js";
+} from "./stage.js?v=20261127-theme";
+import { paintRecordLabel, paintTrackCard } from "./textures.js?v=20261127-theme";
 
 const canvas = document.querySelector("[data-station-scene]");
 
@@ -24,7 +24,7 @@ if (canvas) {
     fov: 32,
     camera: [0, 0.2, 9],
     target: [0, 0.15, 0],
-    accent: 0xd7ff61,
+    accent: 0x58eaff,
     exposure: 1.08,
     maxDragX: 0.46,
     maxDragY: 0.2,
@@ -34,14 +34,14 @@ if (canvas) {
     const sceneRoot = new THREE.Group();
     stage.root.add(sceneRoot);
 
-    const glow = makeGlowSprite(0xd7ff61, 8.2, 0.09);
+    const glow = makeGlowSprite(0x58eaff, 8.2, 0.09);
     glow.position.set(-0.4, 0.5, -2.3);
     stage.scene.add(glow);
 
     const halo = new THREE.Mesh(
       new THREE.TorusGeometry(3.55, 0.003, 6, 180),
       new THREE.MeshBasicMaterial({
-        color: 0xd7d4c8,
+        color: 0xd3e0f4,
         transparent: true,
         opacity: 0.12,
         toneMapped: false,
@@ -53,7 +53,7 @@ if (canvas) {
     const smallHalo = new THREE.Mesh(
       new THREE.TorusGeometry(4.2, 0.0015, 5, 180),
       new THREE.MeshBasicMaterial({
-        color: 0xd7ff61,
+        color: 0x8f7cff,
         transparent: true,
         opacity: 0.08,
         toneMapped: false,
@@ -65,7 +65,7 @@ if (canvas) {
 
     const horizontalLines = new THREE.Group();
     const lineMaterial = new THREE.MeshBasicMaterial({
-      color: 0xf1efe7,
+      color: 0xd7e6ff,
       transparent: true,
       opacity: 0.045,
       toneMapped: false,
@@ -82,12 +82,12 @@ if (canvas) {
        ------------------------------------------------------------ */
 
     const vinylMaterial = new THREE.MeshPhongMaterial({
-      color: 0x040504,
-      specular: 0x26251f,
+      color: 0x05070f,
+      specular: 0x2a354d,
       shininess: 28,
     });
     const grooveMaterial = new THREE.MeshStandardMaterial({
-      color: 0x646159,
+      color: 0x74829b,
       metalness: 0.86,
       roughness: 0.36,
       transparent: true,
@@ -138,14 +138,14 @@ if (canvas) {
 
       const labelRim = new THREE.Mesh(
         new THREE.TorusGeometry(labelSize, 0.0045, 6, 100),
-        makeChrome(0xc4c1b7, 0.28)
+        makeChrome(0xc8d5e8, 0.28)
       );
       labelRim.position.z = 0.044;
       record.add(labelRim);
 
       const spindle = new THREE.Mesh(
         new THREE.CylinderGeometry(0.02, 0.02, 0.22, 20),
-        makeChrome(0xe8e5da, 0.1)
+        makeChrome(0xe6eefc, 0.1)
       );
       spindle.rotation.x = Math.PI / 2;
       spindle.position.z = 0.13;
@@ -169,7 +169,7 @@ if (canvas) {
        Tonearm
        ------------------------------------------------------------ */
 
-    const armMaterial = makeChrome(0xd7d3c8, 0.12);
+    const armMaterial = makeChrome(0xd3deef, 0.12);
     const tonearm = new THREE.Group();
     tonearm.position.set(1.38, -1.34, 0.58);
     tonearm.rotation.z = -0.18;
@@ -177,7 +177,7 @@ if (canvas) {
 
     const armPivot = new THREE.Mesh(
       new THREE.CylinderGeometry(0.16, 0.19, 0.25, 40),
-      makeDarkMetal(0x171914, 0.34)
+      makeDarkMetal(0x0d1222, 0.34)
     );
     armPivot.rotation.x = Math.PI / 2;
     tonearm.add(armPivot);
@@ -205,7 +205,7 @@ if (canvas) {
 
     const headshell = new THREE.Mesh(
       roundedBox(0.2, 0.1, 0.1, 0.025, 2),
-      makeMatte(0x15170f, 0.5)
+      makeMatte(0x090d1a, 0.5)
     );
     headshell.position.set(-1.36, 0.66, 0.44);
     headshell.rotation.z = 0.2;
@@ -213,7 +213,7 @@ if (canvas) {
 
     const stylus = new THREE.Mesh(
       new THREE.ConeGeometry(0.015, 0.09, 10),
-      makeChrome(0xefebe0, 0.12)
+      makeChrome(0xe4edf9, 0.12)
     );
     stylus.position.set(-1.3, 0.57, 0.44);
     stylus.rotation.z = Math.PI;
@@ -221,13 +221,13 @@ if (canvas) {
 
     const counterweight = new THREE.Mesh(
       new THREE.CylinderGeometry(0.065, 0.065, 0.13, 24),
-      makeDarkMetal(0x24261f, 0.36)
+      makeDarkMetal(0x18203a, 0.36)
     );
     counterweight.rotation.x = Math.PI / 2;
     counterweight.position.set(0.12, -0.08, 0.32);
     tonearm.add(counterweight);
 
-    const armGlow = makeGlowSprite(0xd7ff61, 0.47, 0.16);
+    const armGlow = makeGlowSprite(0x58eaff, 0.47, 0.16);
     armGlow.position.set(-1.32, 0.69, 0.42);
     tonearm.add(armGlow);
 
@@ -242,13 +242,13 @@ if (canvas) {
     const barCount = 76;
     const barGeometry = new THREE.BoxGeometry(0.018, 0.26, 0.018);
     const barMaterialAccent = new THREE.MeshBasicMaterial({
-      color: 0xd7ff61,
+      color: 0x58eaff,
       transparent: true,
       opacity: 0.64,
       toneMapped: false,
     });
     const barMaterialMuted = new THREE.MeshBasicMaterial({
-      color: 0xd6d3c8,
+      color: 0xc4d4ea,
       transparent: true,
       opacity: 0.2,
       toneMapped: false,
@@ -274,7 +274,7 @@ if (canvas) {
     const waveformRing = new THREE.Mesh(
       new THREE.TorusGeometry(2.37, 0.0017, 5, 180),
       new THREE.MeshBasicMaterial({
-        color: 0xd7ff61,
+        color: 0x58eaff,
         transparent: true,
         opacity: 0.14,
         toneMapped: false,
@@ -303,13 +303,13 @@ if (canvas) {
 
     const cardFrame = new THREE.Mesh(
       roundedBox(2.45, 1.27, 0.07, 0.07, 4),
-      makeDarkMetal(0x11130f, 0.35)
+      makeDarkMetal(0x080d1c, 0.35)
     );
     trackCard.add(cardFrame);
 
     const cardRim = new THREE.Mesh(
       roundedBox(2.49, 1.31, 0.035, 0.08, 4),
-      makeChrome(0x918d82, 0.3)
+      makeChrome(0x94a2b8, 0.3)
     );
     cardRim.position.z = -0.025;
     trackCard.add(cardRim);
@@ -321,7 +321,7 @@ if (canvas) {
     cardFace.position.z = 0.042;
     trackCard.add(cardFace);
 
-    const cardGlow = makeGlowSprite(0xd7ff61, 1.7, 0.15);
+    const cardGlow = makeGlowSprite(0x58eaff, 1.7, 0.15);
     cardGlow.position.set(0, 0, -0.3);
     trackCard.add(cardGlow);
 
@@ -331,10 +331,10 @@ if (canvas) {
     sceneRoot.add(controlDeck);
     const controlBase = new THREE.Mesh(
       roundedBox(1.72, 0.22, 0.3, 0.06, 3),
-      makeDarkMetal(0x0c0e0b, 0.36)
+      makeDarkMetal(0x070a16, 0.36)
     );
     controlDeck.add(controlBase);
-    const knobMaterial = makeChrome(0xd6d2c7, 0.17);
+    const knobMaterial = makeChrome(0xd3deef, 0.17);
     [-0.46, 0.07, 0.56].forEach((x, index) => {
       const knob = new THREE.Mesh(
         new THREE.CylinderGeometry(0.075 - index * 0.008, 0.075 - index * 0.008, 0.05, 28),

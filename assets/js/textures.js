@@ -42,19 +42,20 @@ function setFont(ctx, weight, size, family = SANS, style = "normal") {
  * Abstract broadcast still used on the OBS monitor.
  */
 export function paintBroadcast(ctx, width, height, camera = 1) {
-  const warm = camera !== 2;
-  const accent = warm ? "#ff7a50" : "#8eb0ff";
-  const accentRgb = warm ? "255,122,80" : "142,176,255";
+  const cyan = camera === 2;
+  const accent = cyan ? "#5fe9ff" : "#7d9cff";
+  const accentRgb = cyan ? "95,233,255" : "125,156,255";
+  const secondary = cyan ? "rgba(109,70,255,0.42)" : "rgba(109,70,255,0.52)";
 
   const base = ctx.createLinearGradient(0, 0, width, height);
-  if (warm) {
-    base.addColorStop(0, "#241208");
-    base.addColorStop(0.48, "#180f0a");
-    base.addColorStop(1, "#070a08");
+  if (cyan) {
+    base.addColorStop(0, "#031625");
+    base.addColorStop(0.52, "#06111f");
+    base.addColorStop(1, "#02060f");
   } else {
-    base.addColorStop(0, "#07151d");
-    base.addColorStop(0.54, "#0a1118");
-    base.addColorStop(1, "#070807");
+    base.addColorStop(0, "#0b1033");
+    base.addColorStop(0.5, "#070a22");
+    base.addColorStop(1, "#030411");
   }
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, width, height);
@@ -63,30 +64,30 @@ export function paintBroadcast(ctx, width, height, camera = 1) {
   ctx.globalCompositeOperation = "screen";
 
   const bloom = ctx.createRadialGradient(
-    width * (warm ? 0.72 : 0.27),
-    height * 0.45,
+    width * (cyan ? 0.27 : 0.72),
+    height * 0.44,
     0,
-    width * (warm ? 0.72 : 0.27),
-    height * 0.45,
+    width * (cyan ? 0.27 : 0.72),
+    height * 0.44,
     width * 0.54
   );
-  bloom.addColorStop(0, `rgba(${accentRgb},0.84)`);
-  bloom.addColorStop(0.25, `rgba(${accentRgb},0.36)`);
+  bloom.addColorStop(0, `rgba(${accentRgb},0.72)`);
+  bloom.addColorStop(0.26, `rgba(${accentRgb},0.28)`);
   bloom.addColorStop(1, `rgba(${accentRgb},0)`);
   ctx.fillStyle = bloom;
   ctx.fillRect(0, 0, width, height);
 
-  const cool = ctx.createRadialGradient(
-    width * 0.16,
+  const violetBloom = ctx.createRadialGradient(
+    width * (cyan ? 0.8 : 0.18),
     height * 0.82,
     0,
-    width * 0.16,
+    width * (cyan ? 0.8 : 0.18),
     height * 0.82,
-    width * 0.44
+    width * 0.42
   );
-  cool.addColorStop(0, "rgba(66,113,133,0.32)");
-  cool.addColorStop(1, "rgba(66,113,133,0)");
-  ctx.fillStyle = cool;
+  violetBloom.addColorStop(0, secondary);
+  violetBloom.addColorStop(1, "rgba(109,70,255,0)");
+  ctx.fillStyle = violetBloom;
   ctx.fillRect(0, 0, width, height);
 
   ctx.restore();
@@ -95,7 +96,7 @@ export function paintBroadcast(ctx, width, height, camera = 1) {
   ctx.save();
   ctx.translate(width * 0.66, height * 0.4);
   ctx.rotate(-0.22);
-  ctx.strokeStyle = `rgba(${accentRgb},0.16)`;
+  ctx.strokeStyle = `rgba(${accentRgb},0.18)`;
   ctx.lineWidth = 1.5;
   for (let i = 0; i < 8; i += 1) {
     ctx.beginPath();
@@ -105,14 +106,24 @@ export function paintBroadcast(ctx, width, height, camera = 1) {
   ctx.restore();
 
   ctx.save();
-  ctx.globalAlpha = 0.5;
+  ctx.globalAlpha = 0.62;
   const figureGradient = ctx.createLinearGradient(0, height * 0.46, 0, height);
-  figureGradient.addColorStop(0, warm ? "#32180b" : "#102630");
-  figureGradient.addColorStop(1, "#050605");
+  figureGradient.addColorStop(0, cyan ? "#123b50" : "#222b63");
+  figureGradient.addColorStop(1, "#02040d");
   ctx.fillStyle = figureGradient;
   ctx.beginPath();
   ctx.ellipse(width * 0.32, height * 0.76, width * 0.2, height * 0.48, -0.05, 0, Math.PI * 2);
   ctx.fill();
+  ctx.restore();
+
+  // A soft ring of light behind the set.
+  ctx.save();
+  ctx.globalCompositeOperation = "screen";
+  ctx.strokeStyle = "rgba(109,70,255,0.35)";
+  ctx.lineWidth = width * 0.0015;
+  ctx.beginPath();
+  ctx.arc(width * 0.69, height * 0.43, width * 0.18, 0, Math.PI * 2);
+  ctx.stroke();
   ctx.restore();
 
   // Vignette and scanlines.
@@ -125,13 +136,13 @@ export function paintBroadcast(ctx, width, height, camera = 1) {
     width * 0.72
   );
   vignette.addColorStop(0, "rgba(0,0,0,0)");
-  vignette.addColorStop(1, "rgba(0,0,0,0.58)");
+  vignette.addColorStop(1, "rgba(1,3,12,0.62)");
   ctx.fillStyle = vignette;
   ctx.fillRect(0, 0, width, height);
 
   ctx.save();
   ctx.globalAlpha = 0.055;
-  ctx.fillStyle = "#ffffff";
+  ctx.fillStyle = "#dceaff";
   for (let y = 0; y < height; y += 3) ctx.fillRect(0, y, width, 1);
   ctx.restore();
 
@@ -140,18 +151,18 @@ export function paintBroadcast(ctx, width, height, camera = 1) {
   // Top status strip.
   ctx.save();
   const strip = ctx.createLinearGradient(0, 0, 0, height * 0.18);
-  strip.addColorStop(0, "rgba(4,5,4,0.7)");
-  strip.addColorStop(1, "rgba(4,5,4,0)");
+  strip.addColorStop(0, "rgba(2,4,15,0.76)");
+  strip.addColorStop(1, "rgba(2,4,15,0)");
   ctx.fillStyle = strip;
   ctx.fillRect(0, 0, width, height * 0.18);
 
   ctx.textBaseline = "middle";
-  ctx.fillStyle = "rgba(241,239,231,0.68)";
+  ctx.fillStyle = "rgba(228,240,255,0.72)";
   setFont(ctx, 500, width * 0.012, MONO);
   ctx.letterSpacing = `${width * 0.0018}px`;
   ctx.fillText(`PROGRAM / CAM 0${camera}`, width * 0.04, height * 0.07);
 
-  ctx.fillStyle = "rgba(241,239,231,0.42)";
+  ctx.fillStyle = "rgba(228,240,255,0.46)";
   ctx.textAlign = "right";
   ctx.fillText("14:32:08:12", width * 0.96, height * 0.07);
   ctx.restore();
@@ -163,16 +174,16 @@ export function paintBroadcast(ctx, width, height, camera = 1) {
   const liveW = width * 0.09;
   const liveH = height * 0.052;
   roundedRect(ctx, liveX, liveY, liveW, liveH, liveH / 2);
-  ctx.fillStyle = "rgba(9,10,8,0.76)";
+  ctx.fillStyle = "rgba(3,5,18,0.78)";
   ctx.fill();
-  ctx.strokeStyle = "rgba(255,255,255,0.18)";
+  ctx.strokeStyle = "rgba(204,226,255,0.2)";
   ctx.lineWidth = 1;
   ctx.stroke();
   ctx.beginPath();
   ctx.arc(liveX + liveH * 0.5, liveY + liveH * 0.5, liveH * 0.15, 0, Math.PI * 2);
-  ctx.fillStyle = "#ff4b35";
+  ctx.fillStyle = "#a986ff";
   ctx.fill();
-  ctx.fillStyle = "#f1efe7";
+  ctx.fillStyle = "#e7f1ff";
   setFont(ctx, 600, liveH * 0.3, MONO);
   ctx.textBaseline = "middle";
   ctx.fillText("LIVE", liveX + liveH * 0.82, liveY + liveH * 0.52);
@@ -185,7 +196,7 @@ export function paintBroadcast(ctx, width, height, camera = 1) {
   const ly = height - height * 0.12 - lh;
   const lw = width * 0.54;
   roundedRect(ctx, lx, ly, lw, lh, 4);
-  ctx.fillStyle = "rgba(7,8,7,0.82)";
+  ctx.fillStyle = "rgba(2,5,17,0.84)";
   ctx.fill();
   ctx.fillStyle = accent;
   ctx.fillRect(lx, ly, 4, lh);
@@ -193,15 +204,15 @@ export function paintBroadcast(ctx, width, height, camera = 1) {
   setFont(ctx, 600, lh * 0.19, MONO);
   ctx.textBaseline = "middle";
   ctx.letterSpacing = `${width * 0.0015}px`;
-  ctx.fillText(warm ? "THE LATE DESK / LIVE" : "FIELD NOTES / SPECIAL", lx + lh * 0.27, ly + lh * 0.3);
-  ctx.fillStyle = "#f1efe7";
+  ctx.fillText(cyan ? "FIELD NOTES / SPECIAL" : "THE LATE DESK / LIVE", lx + lh * 0.27, ly + lh * 0.3);
+  ctx.fillStyle = "#e7f1ff";
   setFont(ctx, 500, lh * 0.36, SANS);
-  ctx.fillText(warm ? "Studio One, tonight." : "The signal from Studio Two.", lx + lh * 0.27, ly + lh * 0.63);
+  ctx.fillText(cyan ? "The signal from Studio Two." : "Studio One, tonight.", lx + lh * 0.27, ly + lh * 0.63);
 
   ctx.textAlign = "right";
-  ctx.fillStyle = "rgba(241,239,231,0.35)";
+  ctx.fillStyle = "rgba(228,240,255,0.38)";
   setFont(ctx, 500, lh * 0.16, MONO);
-  ctx.fillText(warm ? "27 NOV / 2026" : "CAM 02 / WIDE", lx + lw - lh * 0.24, ly + lh * 0.62);
+  ctx.fillText(cyan ? "CAM 02 / WIDE" : "27 NOV / 2026", lx + lw - lh * 0.24, ly + lh * 0.62);
   ctx.restore();
 
   // Audio meter and ticker.
@@ -216,16 +227,16 @@ export function paintBroadcast(ctx, width, height, camera = 1) {
     const lit = i < (camera === 2 ? 10 : 12);
     ctx.fillStyle = lit
       ? i > rows - 4
-        ? "#ffb25e"
+        ? "#b398ff"
         : accent
-      : "rgba(241,239,231,0.11)";
+      : "rgba(228,240,255,0.12)";
     ctx.globalAlpha = lit ? 0.8 : 1;
     ctx.fillRect(meterX, y, i > rows - 4 ? width * 0.014 : width * 0.022, h);
   }
   ctx.restore();
 
   ctx.save();
-  ctx.fillStyle = "rgba(241,239,231,0.34)";
+  ctx.fillStyle = "rgba(228,240,255,0.36)";
   setFont(ctx, 500, width * 0.0095, MONO);
   ctx.textBaseline = "middle";
   ctx.textAlign = "left";
@@ -239,14 +250,14 @@ export function paintBroadcast(ctx, width, height, camera = 1) {
  */
 export function paintViewfinder(ctx, width, height, variant = 0, offline = false) {
   const palettes = [
-    ["#0c1d2a", "#1f6670", "rgba(112,217,209,0.45)", "rgba(19,43,56,1)"],
-    ["#1b1421", "#704062", "rgba(255,172,188,0.34)", "rgba(43,26,41,1)"],
-    ["#151b12", "#60713a", "rgba(208,234,148,0.32)", "rgba(31,40,24,1)"],
+    ["#06162b", "#185379", "rgba(95,233,255,0.45)", "rgba(8,24,48,1)"],
+    ["#100a27", "#4b2f89", "rgba(178,147,255,0.36)", "rgba(20,12,45,1)"],
+    ["#071426", "#2c4a7a", "rgba(159,198,255,0.32)", "rgba(8,18,36,1)"],
   ];
   const palette = palettes[variant % palettes.length];
-  const accent = "#8eb0ff";
+  const accent = "#a9c9ff";
 
-  ctx.fillStyle = "#06090d";
+  ctx.fillStyle = "#03060f";
   ctx.fillRect(0, 0, width, height);
 
   if (!offline) {
@@ -272,7 +283,7 @@ export function paintViewfinder(ctx, width, height, variant = 0, offline = false
 
     // Window frame.
     ctx.save();
-    ctx.strokeStyle = "rgba(231,241,236,0.18)";
+    ctx.strokeStyle = "rgba(198,224,255,0.18)";
     ctx.lineWidth = 3;
     ctx.strokeRect(width * 0.54, height * 0.15, width * 0.32, height * 0.35);
     ctx.beginPath();
@@ -285,7 +296,7 @@ export function paintViewfinder(ctx, width, height, variant = 0, offline = false
 
     // Soft shapes in the foreground.
     ctx.save();
-    ctx.fillStyle = "rgba(2,5,7,0.56)";
+    ctx.fillStyle = "rgba(1,4,14,0.58)";
     ctx.beginPath();
     ctx.ellipse(width * 0.24, height * 0.9, width * 0.45, height * 0.28, -0.22, 0, Math.PI * 2);
     ctx.fill();
@@ -302,7 +313,7 @@ export function paintViewfinder(ctx, width, height, variant = 0, offline = false
       const r = 3 + random() * 16;
       ctx.beginPath();
       ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(235,248,244,${0.03 + random() * 0.08})`;
+      ctx.fillStyle = `rgba(200,229,255,${0.03 + random() * 0.08})`;
       ctx.fill();
     }
     ctx.restore();
@@ -316,13 +327,13 @@ export function paintViewfinder(ctx, width, height, variant = 0, offline = false
       height * 0.64
     );
     vignette.addColorStop(0, "rgba(0,0,0,0)");
-    vignette.addColorStop(1, "rgba(0,0,0,0.62)");
+    vignette.addColorStop(1, "rgba(1,3,10,0.66)");
     ctx.fillStyle = vignette;
     ctx.fillRect(0, 0, width, height);
   } else {
     const dark = ctx.createLinearGradient(0, 0, 0, height);
-    dark.addColorStop(0, "#0a0f14");
-    dark.addColorStop(1, "#050607");
+    dark.addColorStop(0, "#071022");
+    dark.addColorStop(1, "#02040d");
     ctx.fillStyle = dark;
     ctx.fillRect(0, 0, width, height);
   }
@@ -331,7 +342,7 @@ export function paintViewfinder(ctx, width, height, variant = 0, offline = false
 
   // Viewfinder guides.
   ctx.save();
-  ctx.strokeStyle = offline ? "rgba(141,154,170,0.24)" : "rgba(244,247,242,0.8)";
+  ctx.strokeStyle = offline ? "rgba(147,169,202,0.24)" : "rgba(231,241,255,0.82)";
   ctx.lineWidth = 4;
   const m = width * 0.065;
   const arm = width * 0.09;
@@ -354,7 +365,7 @@ export function paintViewfinder(ctx, width, height, variant = 0, offline = false
   ctx.stroke();
 
   // Center reticle.
-  ctx.strokeStyle = "rgba(244,247,242,0.4)";
+  ctx.strokeStyle = "rgba(231,241,255,0.42)";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.arc(width / 2, height * 0.46, width * 0.035, 0, Math.PI * 2);
@@ -368,30 +379,30 @@ export function paintViewfinder(ctx, width, height, variant = 0, offline = false
   // Top and bottom bars.
   ctx.save();
   const topGradient = ctx.createLinearGradient(0, 0, 0, height * 0.2);
-  topGradient.addColorStop(0, "rgba(3,5,7,0.8)");
-  topGradient.addColorStop(1, "rgba(3,5,7,0)");
+  topGradient.addColorStop(0, "rgba(2,4,14,0.82)");
+  topGradient.addColorStop(1, "rgba(2,4,14,0)");
   ctx.fillStyle = topGradient;
   ctx.fillRect(0, 0, width, height * 0.2);
 
   const bottomGradient = ctx.createLinearGradient(0, height * 0.78, 0, height);
-  bottomGradient.addColorStop(0, "rgba(3,5,7,0)");
-  bottomGradient.addColorStop(1, "rgba(3,5,7,0.88)");
+  bottomGradient.addColorStop(0, "rgba(2,4,14,0)");
+  bottomGradient.addColorStop(1, "rgba(2,4,14,0.9)");
   ctx.fillStyle = bottomGradient;
   ctx.fillRect(0, height * 0.78, width, height * 0.22);
 
   ctx.textBaseline = "middle";
   ctx.textAlign = "left";
   if (offline) {
-    ctx.fillStyle = "rgba(218,225,235,0.6)";
+    ctx.fillStyle = "rgba(214,229,251,0.62)";
     setFont(ctx, 500, width * 0.042, MONO);
     ctx.fillText("SIGNAL LOST", m, height * 0.22);
 
     ctx.textAlign = "center";
-    ctx.fillStyle = "rgba(218,225,235,0.35)";
+    ctx.fillStyle = "rgba(214,229,251,0.38)";
     setFont(ctx, 400, width * 0.11, SANS);
     ctx.fillText("OFFLINE", width / 2, height * 0.42);
 
-    ctx.strokeStyle = "rgba(142,176,255,0.95)";
+    ctx.strokeStyle = "rgba(159,198,255,0.95)";
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(width / 2, height * 0.46, width * 0.12, 0.25, Math.PI * 1.45);
@@ -401,24 +412,24 @@ export function paintViewfinder(ctx, width, height, variant = 0, offline = false
     ctx.arc(width / 2, height * 0.46, width * 0.016, 0, Math.PI * 2);
     ctx.fill();
   } else {
-    ctx.fillStyle = "rgba(246,248,245,0.9)";
+    ctx.fillStyle = "rgba(235,244,255,0.92)";
     setFont(ctx, 500, width * 0.034, MONO);
     ctx.fillText("REC", m, height * 0.075);
-    ctx.fillStyle = "#ff584b";
+    ctx.fillStyle = "#b18cff";
     ctx.beginPath();
     ctx.arc(m - width * 0.042, height * 0.075, width * 0.014, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.textAlign = "right";
-    ctx.fillStyle = "rgba(246,248,245,0.78)";
+    ctx.fillStyle = "rgba(235,244,255,0.8)";
     ctx.fillText("HD  ·  00:24", width - m, height * 0.075);
 
     ctx.textAlign = "center";
-    ctx.fillStyle = "rgba(255,255,255,0.92)";
+    ctx.fillStyle = "rgba(243,248,255,0.94)";
     setFont(ctx, 500, width * 0.036, MONO);
     ctx.fillText("FEED 0" + (variant + 1), width / 2, height * 0.86);
 
-    ctx.strokeStyle = "rgba(246,248,245,0.26)";
+    ctx.strokeStyle = "rgba(235,244,255,0.28)";
     ctx.lineWidth = 1;
     const shutterY = height * 0.915;
     ctx.beginPath();
@@ -433,7 +444,7 @@ export function paintViewfinder(ctx, width, height, variant = 0, offline = false
     ctx.arc(width * 0.18, shutterY, width * 0.03, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = "rgba(246,248,245,0.48)";
+    ctx.strokeStyle = "rgba(235,244,255,0.5)";
     ctx.beginPath();
     ctx.arc(width * 0.82, shutterY, width * 0.028, 0, Math.PI * 2);
     ctx.stroke();
@@ -446,10 +457,10 @@ export function paintViewfinder(ctx, width, height, variant = 0, offline = false
  */
 export function paintPhotoTile(ctx, width, height, variant = 0) {
   const palettes = [
-    ["#f5c887", "#d56e52", "#5b302c", "#211d19"],
-    ["#d5ece8", "#6aaab6", "#28515f", "#17313a"],
-    ["#d8d6a8", "#83956b", "#414d3c", "#20251f"],
-    ["#e3b6b0", "#98708b", "#3f3551", "#171721"],
+    ["#dbe7ff", "#7e9bff", "#38458f", "#0d1130"],
+    ["#d4f7ff", "#61cfe6", "#1f6275", "#061b28"],
+    ["#e8e2ff", "#9b8fd8", "#514581", "#191429"],
+    ["#d8e4ff", "#738ff0", "#37256f", "#0b071c"],
   ];
   const colors = palettes[variant % palettes.length];
 
@@ -461,7 +472,7 @@ export function paintPhotoTile(ctx, width, height, variant = 0) {
   ctx.fillRect(0, 0, width, height);
 
   ctx.save();
-  ctx.fillStyle = "rgba(255,246,226,0.72)";
+  ctx.fillStyle = "rgba(236,246,255,0.78)";
   ctx.beginPath();
   ctx.arc(width * 0.68, height * 0.33, width * 0.13, 0, Math.PI * 2);
   ctx.fill();
@@ -506,13 +517,13 @@ export function paintPhotoTile(ctx, width, height, variant = 0) {
  * Small paper-like spreadsheet surface for the Excel object.
  */
 export function paintSpreadsheet(ctx, width, height) {
-  ctx.fillStyle = "#eeeae0";
+  ctx.fillStyle = "#e9edf7";
   ctx.fillRect(0, 0, width, height);
 
   // Formula bar.
-  ctx.fillStyle = "#f6f3eb";
+  ctx.fillStyle = "#f3f6fd";
   ctx.fillRect(0, 0, width, height * 0.115);
-  ctx.strokeStyle = "#d5d0c3";
+  ctx.strokeStyle = "#c9d3e6";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(0, height * 0.115);
@@ -521,12 +532,12 @@ export function paintSpreadsheet(ctx, width, height) {
   ctx.lineTo(width * 0.105, height * 0.115);
   ctx.stroke();
 
-  ctx.fillStyle = "#6f7b6d";
+  ctx.fillStyle = "#5b6f92";
   setFont(ctx, 600, height * 0.041, MONO);
   ctx.textBaseline = "middle";
   ctx.fillText("fx", width * 0.045, height * 0.058);
 
-  ctx.fillStyle = "#35433b";
+  ctx.fillStyle = "#263654";
   setFont(ctx, 400, height * 0.034, MONO);
   ctx.fillText("=IMAGELOCAL(A2)", width * 0.135, height * 0.057);
 
@@ -543,14 +554,14 @@ export function paintSpreadsheet(ctx, width, height) {
   const selectedRow = 2;
 
   // Selection.
-  ctx.fillStyle = "rgba(85,180,126,0.15)";
+  ctx.fillStyle = "rgba(109,70,255,0.14)";
   ctx.fillRect(
     gutter + selectedCol * colW,
     startY + header + selectedRow * rowH,
     colW,
     rowH
   );
-  ctx.strokeStyle = "#4cac77";
+  ctx.strokeStyle = "#7050e8";
   ctx.lineWidth = 3;
   ctx.strokeRect(
     gutter + selectedCol * colW + 1,
@@ -560,16 +571,16 @@ export function paintSpreadsheet(ctx, width, height) {
   );
 
   // Header strip.
-  ctx.fillStyle = "#e5e1d7";
+  ctx.fillStyle = "#dfe6f4";
   ctx.fillRect(gutter, startY, width - gutter, header);
-  ctx.strokeStyle = "#d0cabd";
+  ctx.strokeStyle = "#ccd6e8";
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(gutter, startY + header);
   ctx.lineTo(width, startY + header);
   ctx.stroke();
 
-  ctx.fillStyle = "#71786d";
+  ctx.fillStyle = "#5e6c82";
   setFont(ctx, 500, height * 0.022, MONO);
   ctx.textAlign = "center";
   for (let c = 0; c < cols; c += 1) {
@@ -582,7 +593,7 @@ export function paintSpreadsheet(ctx, width, height) {
   }
 
   // Grid.
-  ctx.strokeStyle = "#d8d2c5";
+  ctx.strokeStyle = "#d2dbea";
   ctx.lineWidth = 1;
   ctx.beginPath();
   for (let c = 0; c <= cols; c += 1) {
@@ -606,7 +617,7 @@ export function paintSpreadsheet(ctx, width, height) {
     "C:\\Photos\\portrait.jpg",
   ];
   ctx.textAlign = "left";
-  ctx.fillStyle = "#5e615a";
+  ctx.fillStyle = "#55627b";
   setFont(ctx, 400, height * 0.022, MONO);
   for (let r = 0; r < paths.length; r += 1) {
     const max = colW - 14;
@@ -620,10 +631,10 @@ export function paintSpreadsheet(ctx, width, height) {
   }
 
   // Header accents.
-  ctx.fillStyle = "#5a8d6b";
+  ctx.fillStyle = "#7050e8";
   ctx.fillRect(gutter + selectedCol * colW, startY, colW, 4);
   ctx.textAlign = "right";
-  ctx.fillStyle = "#81877c";
+  ctx.fillStyle = "#8490a5";
   setFont(ctx, 500, height * 0.018, MONO);
   ctx.fillText("Sheet 1", width - width * 0.02, height * 0.967);
 
@@ -635,36 +646,36 @@ export function paintSpreadsheet(ctx, width, height) {
  * A track display card for Station Pilot.
  */
 export function paintTrackCard(ctx, width, height) {
-  ctx.fillStyle = "rgba(9,11,8,0.94)";
+  ctx.fillStyle = "rgba(3,5,18,0.94)";
   roundedRect(ctx, 0, 0, width, height, 18);
   ctx.fill();
 
-  ctx.strokeStyle = "rgba(241,239,231,0.16)";
+  ctx.strokeStyle = "rgba(204,222,255,0.16)";
   ctx.lineWidth = 2;
   roundedRect(ctx, 1, 1, width - 2, height - 2, 17);
   ctx.stroke();
 
   ctx.textAlign = "left";
   ctx.textBaseline = "middle";
-  ctx.fillStyle = "#d7ff61";
+  ctx.fillStyle = "#58eaff";
   setFont(ctx, 500, height * 0.072, MONO);
   ctx.fillText("ON AIR / DECK A", width * 0.07, height * 0.18);
 
-  ctx.fillStyle = "#f1efe7";
+  ctx.fillStyle = "#eef5ff";
   setFont(ctx, 500, height * 0.18, SANS);
   ctx.fillText("Zombie", width * 0.07, height * 0.43);
 
-  ctx.fillStyle = "rgba(241,239,231,0.52)";
+  ctx.fillStyle = "rgba(231,241,255,0.54)";
   setFont(ctx, 400, height * 0.105, SANS);
   ctx.fillText("The Cranberries", width * 0.07, height * 0.6);
 
   // Progress.
-  ctx.fillStyle = "rgba(241,239,231,0.15)";
+  ctx.fillStyle = "rgba(231,241,255,0.15)";
   ctx.fillRect(width * 0.07, height * 0.75, width * 0.86, 3);
-  ctx.fillStyle = "#d7ff61";
+  ctx.fillStyle = "#58eaff";
   ctx.fillRect(width * 0.07, height * 0.75, width * 0.63, 3);
 
-  ctx.fillStyle = "rgba(241,239,231,0.42)";
+  ctx.fillStyle = "rgba(231,241,255,0.44)";
   setFont(ctx, 400, height * 0.075, MONO);
   ctx.fillText("02:41", width * 0.07, height * 0.86);
   ctx.textAlign = "right";
@@ -675,23 +686,23 @@ export function paintTrackCard(ctx, width, height) {
  * A small chrome-ish album label for the vinyl record.
  */
 export function paintRecordLabel(ctx, width, height) {
-  ctx.fillStyle = "#d7ff61";
+  ctx.fillStyle = "#58eaff";
   ctx.beginPath();
   ctx.arc(width / 2, height / 2, width / 2, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.fillStyle = "#13170d";
+  ctx.fillStyle = "#03131c";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   setFont(ctx, 600, height * 0.17, MONO);
   ctx.fillText("STATION", width / 2, height * 0.39);
   ctx.fillText("PILOT", width / 2, height * 0.58);
 
-  ctx.fillStyle = "rgba(19,23,13,0.48)";
+  ctx.fillStyle = "rgba(3,19,28,0.5)";
   setFont(ctx, 500, height * 0.08, MONO);
   ctx.fillText("33 ⅓ RPM", width / 2, height * 0.74);
 
-  ctx.strokeStyle = "rgba(19,23,13,0.26)";
+  ctx.strokeStyle = "rgba(3,19,28,0.28)";
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.arc(width / 2, height / 2, width * 0.34, 0, Math.PI * 2);
@@ -704,13 +715,13 @@ export function paintRecordLabel(ctx, width, height) {
 export function paintLensBadge(ctx, width, height) {
   ctx.clearRect(0, 0, width, height);
   roundedRect(ctx, 1, 1, width - 2, height - 2, height / 2);
-  ctx.fillStyle = "rgba(7,10,14,0.86)";
+  ctx.fillStyle = "rgba(3,6,18,0.86)";
   ctx.fill();
-  ctx.strokeStyle = "rgba(142,176,255,0.35)";
+  ctx.strokeStyle = "rgba(159,198,255,0.35)";
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  ctx.fillStyle = "#8eb0ff";
+  ctx.fillStyle = "#9fc6ff";
   ctx.beginPath();
   ctx.arc(height * 0.5, height * 0.5, height * 0.1, 0, Math.PI * 2);
   ctx.fill();

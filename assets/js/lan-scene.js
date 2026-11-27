@@ -13,29 +13,29 @@ import {
   prefersReducedMotion,
   fitCamera,
   damp,
-} from "./stage.js";
-import { paintViewfinder, roundedRect } from "./textures.js";
+} from "./stage.js?v=20261127-theme";
+import { paintViewfinder, roundedRect } from "./textures.js?v=20261127-theme";
 
 function paintReceiverLabel(ctx, width, height) {
   ctx.clearRect(0, 0, width, height);
   roundedRect(ctx, 2, 2, width - 4, height - 4, 28);
-  ctx.fillStyle = "rgba(6,9,14,0.8)";
+  ctx.fillStyle = "rgba(4,7,20,0.82)";
   ctx.fill();
-  ctx.strokeStyle = "rgba(142,176,255,0.24)";
+  ctx.strokeStyle = "rgba(159,198,255,0.28)";
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  ctx.fillStyle = "rgba(232,237,245,0.82)";
+  ctx.fillStyle = "rgba(231,241,255,0.84)";
   ctx.font = '500 22px "SFMono-Regular", Consolas, monospace';
   ctx.letterSpacing = "3px";
   ctx.textBaseline = "middle";
   ctx.fillText("OBS RECEIVER", 32, height / 2);
 
-  ctx.fillStyle = "#8eb0ff";
+  ctx.fillStyle = "#9fc6ff";
   ctx.beginPath();
   ctx.arc(width - 100, height / 2, 5, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = "rgba(232,237,245,0.55)";
+  ctx.fillStyle = "rgba(231,241,255,0.56)";
   ctx.font = '400 19px "SFMono-Regular", Consolas, monospace';
   ctx.textAlign = "right";
   ctx.fillText("LOCAL", width - 34, height / 2);
@@ -48,7 +48,7 @@ if (canvas) {
     fov: 32,
     camera: [0, 0.2, 10],
     target: [0, 0.2, 0],
-    accent: 0x8eb0ff,
+    accent: 0x9fc6ff,
     exposure: 1.06,
     maxDragX: 0.42,
     maxDragY: 0.2,
@@ -58,14 +58,14 @@ if (canvas) {
     const sceneRoot = new THREE.Group();
     stage.root.add(sceneRoot);
 
-    const backdropGlow = makeGlowSprite(0x8eb0ff, 8.8, 0.1);
+    const backdropGlow = makeGlowSprite(0x6d46ff, 8.8, 0.1);
     backdropGlow.position.set(0, 0.2, -2.6);
     stage.scene.add(backdropGlow);
 
     const orbitA = new THREE.Mesh(
       new THREE.TorusGeometry(3.55, 0.0027, 6, 200),
       new THREE.MeshBasicMaterial({
-        color: 0xcbd4e6,
+        color: 0xd4e2f8,
         transparent: true,
         opacity: 0.11,
         toneMapped: false,
@@ -77,9 +77,9 @@ if (canvas) {
     const orbitB = new THREE.Mesh(
       new THREE.TorusGeometry(4.25, 0.0018, 6, 200),
       new THREE.MeshBasicMaterial({
-        color: 0x8eb0ff,
+        color: 0x8f7cff,
         transparent: true,
-        opacity: 0.09,
+        opacity: 0.1,
         toneMapped: false,
       })
     );
@@ -98,7 +98,7 @@ if (canvas) {
     const outerDots = new THREE.Points(
       new THREE.BufferGeometry().setFromPoints(gridPoints),
       new THREE.PointsMaterial({
-        color: 0x8eb0ff,
+        color: 0x9fc6ff,
         size: 0.037,
         transparent: true,
         opacity: 0.42,
@@ -118,21 +118,21 @@ if (canvas) {
 
     const barrel = new THREE.Mesh(
       new THREE.CylinderGeometry(1.1, 1.0, 0.32, 96),
-      makeDarkMetal(0x0a0d12, 0.22)
+      makeDarkMetal(0x070a16, 0.22)
     );
     barrel.rotation.x = Math.PI / 2;
     receiver.add(barrel);
 
     const outerRing = new THREE.Mesh(
       new THREE.TorusGeometry(1.1, 0.055, 24, 140),
-      makeChrome(0xd6d2c8, 0.13)
+      makeChrome(0xd3deef, 0.13)
     );
     outerRing.position.z = 0.16;
     receiver.add(outerRing);
 
     const innerChrome = new THREE.Mesh(
       new THREE.TorusGeometry(0.84, 0.013, 12, 120),
-      makeChrome(0x8d939e, 0.22)
+      makeChrome(0x8d9ab3, 0.22)
     );
     innerChrome.position.z = 0.25;
     receiver.add(innerChrome);
@@ -140,7 +140,7 @@ if (canvas) {
     const signalRing = new THREE.Mesh(
       new THREE.TorusGeometry(0.72, 0.007, 8, 120),
       new THREE.MeshBasicMaterial({
-        color: 0x8eb0ff,
+        color: 0x9fc6ff,
         transparent: true,
         opacity: 0.9,
         toneMapped: false,
@@ -152,7 +152,7 @@ if (canvas) {
     const lens = new THREE.Mesh(
       new THREE.SphereGeometry(0.59, 64, 42),
       new THREE.MeshPhysicalMaterial({
-        color: 0x06121d,
+        color: 0x040a18,
         metalness: 0.6,
         roughness: 0.06,
         clearcoat: 1,
@@ -167,8 +167,8 @@ if (canvas) {
     const iris = new THREE.Mesh(
       new THREE.CircleGeometry(0.22, 48),
       new THREE.MeshStandardMaterial({
-        color: 0x8eb0ff,
-        emissive: 0x3159ff,
+        color: 0x9fc6ff,
+        emissive: 0x3650ff,
         emissiveIntensity: 4.5,
         roughness: 0.2,
         metalness: 0.2,
@@ -178,13 +178,13 @@ if (canvas) {
     iris.position.z = 0.43;
     receiver.add(iris);
 
-    const irisGlow = makeGlowSprite(0x8eb0ff, 1.25, 0.7);
+    const irisGlow = makeGlowSprite(0x9fc6ff, 1.25, 0.7);
     irisGlow.position.z = 0.48;
     receiver.add(irisGlow);
 
     const tickGroup = new THREE.Group();
     const tickMaterial = new THREE.MeshBasicMaterial({
-      color: 0xd8dce5,
+      color: 0xd6e2f5,
       transparent: true,
       opacity: 0.46,
       toneMapped: false,
@@ -207,9 +207,9 @@ if (canvas) {
     const reticle = new THREE.Mesh(
       new THREE.TorusGeometry(1.52, 0.004, 6, 160),
       new THREE.MeshBasicMaterial({
-        color: 0x8eb0ff,
+        color: 0x95c3ff,
         transparent: true,
-        opacity: 0.28,
+        opacity: 0.3,
         toneMapped: false,
       })
     );
@@ -221,7 +221,7 @@ if (canvas) {
       const arc = new THREE.Mesh(
         new THREE.TorusGeometry(1.72, 0.0035, 5, 60, 0.36),
         new THREE.MeshBasicMaterial({
-          color: 0xd6d2c8,
+          color: 0xcdd9ec,
           transparent: true,
           opacity: 0.24,
           toneMapped: false,
@@ -273,12 +273,12 @@ if (canvas) {
     const phones = [];
     const phoneSurfaces = [];
     const phoneBodyMaterial = new THREE.MeshStandardMaterial({
-      color: 0x0c0e12,
+      color: 0x070b16,
       metalness: 0.72,
       roughness: 0.26,
       envMapIntensity: 1.35,
     });
-    const phoneRimMaterial = makeChrome(0xbec1c5, 0.2);
+    const phoneRimMaterial = makeChrome(0xc9d6ea, 0.2);
 
     phoneSpecs.forEach((spec, index) => {
       const phone = new THREE.Group();
@@ -323,12 +323,12 @@ if (canvas) {
 
       const notch = new THREE.Mesh(
         roundedBox(0.2, 0.045, 0.022, 0.02, 2),
-        new THREE.MeshBasicMaterial({ color: 0x030405, toneMapped: false })
+        new THREE.MeshBasicMaterial({ color: 0x02040c, toneMapped: false })
       );
       notch.position.set(0, 0.825, 0.063);
       phone.add(notch);
 
-      const phoneGlow = makeGlowSprite(0x8eb0ff, 2.2, 0.12);
+      const phoneGlow = makeGlowSprite(0x9fc6ff, 2.2, 0.12);
       phoneGlow.position.z = -0.35;
       phone.add(phoneGlow);
       phone.userData.glow = phoneGlow;
@@ -350,7 +350,7 @@ if (canvas) {
 
     const beams = [];
     const nodeMaterials = new THREE.MeshBasicMaterial({
-      color: 0x8eb0ff,
+      color: 0x9fc6ff,
       transparent: true,
       opacity: 0.36,
       toneMapped: false,
@@ -387,9 +387,9 @@ if (canvas) {
       const tube = new THREE.Mesh(
         new THREE.TubeGeometry(curve, 64, 0.006, 5, false),
         new THREE.MeshBasicMaterial({
-          color: 0x8eb0ff,
+          color: 0x9fc6ff,
           transparent: true,
-          opacity: 0.25,
+          opacity: 0.28,
           toneMapped: false,
           depthWrite: false,
         })
@@ -398,7 +398,7 @@ if (canvas) {
 
       const pulses = [];
       for (let i = 0; i < 2; i += 1) {
-        const pulse = makeGlowSprite(0xb7ccff, 0.19, 0.7);
+        const pulse = makeGlowSprite(0xd2e4ff, 0.19, 0.7);
         pulse.userData.offset = i * 0.5 + index * 0.17;
         sceneRoot.add(pulse);
         pulses.push(pulse);

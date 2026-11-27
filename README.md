@@ -35,6 +35,7 @@ Then open <http://127.0.0.1:8123/>. There is no build step and no runtime packag
 - `assets/vendor/three/` — vendored Three.js and the two addons used
 - `assets/fonts/` — Instrument Sans and Instrument Serif
 - `assets/og*.jpg` — social preview cards for the homepage and each project
+- `assets/css/site.css` and the scene modules are linked with a cache-busting version (`?v=20261127-theme`); bump it in the HTML and scene imports when changing shared assets.
 
 Three.js is MIT licensed; the font files are under the SIL Open Font License. Their license files live beside the assets. There is no analytics, tracking, or third-party runtime request.
 
