@@ -13,6 +13,7 @@ Each project has its own page and an interactive Three.js scene. The homepage ar
 | `station-pilot.html` | Station Pilot |
 | `IMAGELOCAL-Excel-Addin.html` | IMAGELOCAL for Excel |
 | `lan-lens.html` | LAN Lens |
+| `privacy.html` | General website privacy policy |
 | `404.html` | Custom not-found page for GitHub Pages |
 
 ## Local preview
