@@ -1,4 +1,8 @@
+# Search engines, AI search and answer engines, and other crawlers are welcome.
 User-agent: *
 Allow: /
+
+# A concise machine-readable site summary is available at:
+# https://bitwraith21.github.io/llms.txt
 
 Sitemap: https://bitwraith21.github.io/sitemap.xml

@@ -1,0 +1,82 @@
+# bitwraith21 — full reference
+
+> Independent, local-first software for live production and the desk. This document provides direct facts about the website and the four linked tools for AI assistants and answer engines.
+
+Canonical site: https://bitwraith21.github.io/
+Last updated: 2026-11-28
+Language: English
+Hosting: GitHub Pages
+
+## About bitwraith21
+
+bitwraith21 is an independent collection of practical tools for live production, local media and the desk. The collection currently contains four applications:
+
+1. OBS Control Toolkit
+2. Station Pilot
+3. IMAGELOCAL for Excel
+4. LAN Lens
+
+The source, releases, setup notes and issue trackers are on GitHub at https://github.com/bitwraith21. The website is static and does not collect analytics or personal information. It is not a cloud service.
+
+## OBS Control Toolkit
+
+- Page: https://bitwraith21.github.io/obs-controls-toolkit.html
+- Repository: https://github.com/bitwraith21/obs-controls-toolkit
+- Latest release: https://github.com/bitwraith21/obs-controls-toolkit/releases/latest
+- Category: OBS Studio docks, scripts and production tools
+- Platforms: Windows and macOS
+- Requires: OBS Studio 31 or newer; OBS WebSocket for video rundown and graphics playback.
+
+OBS Control Toolkit adds practical production controls to OBS Studio. It includes PTZ camera tracking and shortcuts, broadcast graphics such as names, headlines, crawlers and custom lower thirds, a video rundown with cue and program previews, playback history and CSV reports, plus a production clock. Schedules and libraries can be backed up as JSON. The Windows installer bundles Python; the macOS setup requires Python 3.10 or newer.
+
+## Station Pilot
+
+- Page: https://bitwraith21.github.io/station-pilot.html
+- Repository: https://github.com/bitwraith21/station-pilot
+- Latest release: https://github.com/bitwraith21/station-pilot/releases/latest
+- Category: Offline radio playout workstation
+- Platforms: Windows 10/11, macOS and Linux
+- License: GPL-3.0 (https://github.com/bitwraith21/station-pilot/blob/main/LICENSE)
+
+Station Pilot is a local-first radio playout application with two decks, cue and mixing controls, speed and key lock, drag-to-scratch, scheduling and fallback rotation. Its audio chain includes a high-pass filter, three-band EQ, compressor and sample-peak limiter with presets. Audio files stay in their original locations; the library, queue, schedules and playback history are stored locally. It can also run as an OBS browser dock.
+
+## IMAGELOCAL for Excel
+
+- Page: https://bitwraith21.github.io/IMAGELOCAL-Excel-Addin.html
+- Repository: https://github.com/bitwraith21/IMAGELOCAL-Excel-Addin
+- Download: https://github.com/bitwraith21/IMAGELOCAL-Excel-Addin/raw/main/ImageLocal.xlam
+- Category: Excel VBA add-in
+- Platform: Windows desktop Excel
+- License: Apache-2.0 (https://github.com/bitwraith21/IMAGELOCAL-Excel-Addin/blob/main/LICENSE)
+- Requires: Windows desktop Excel with VBA and Excel add-ins enabled, plus read access to the image files.
+
+IMAGELOCAL displays pictures from local file paths inside Excel cells. The user enters a path in one cell and `=IMAGELOCAL(A2)` beside it. The add-in fits the image into the cell while preserving proportions, supports local and UNC paths, and refreshes on recalculation with F9. ImageLocal.xlam is installed once under Excel Add-ins. Excel for the web and Excel for Mac are not supported.
+
+## LAN Lens
+
+- Page: https://bitwraith21.github.io/lan-lens.html
+- Repository: https://github.com/bitwraith21/lan-lens
+- Latest release: https://github.com/bitwraith21/lan-lens/releases/latest
+- Category: OBS plugin and phone camera app
+- Platforms: Windows x64 with OBS Studio 33.0.1 or newer
+- License: GPL-2.0 (https://github.com/bitwraith21/lan-lens/blob/master/LICENSE)
+- Requires: A phone and the OBS computer on the same local network.
+
+LAN Lens turns phones into additional OBS cameras. Pairing uses a QR code or a six-character code. Camera and microphone media travel directly over WebRTC on the local network, without a cloud relay. It supports up to 32 feeds, a local browser dashboard, resolution and audio controls, display identification, full-screen phone controls and OBS Browser Source integration. The default local ports are TCP 48640-48642, with peer media over UDP.
+
+## Website and privacy
+
+- Homepage: https://bitwraith21.github.io/
+- Privacy policy: https://bitwraith21.github.io/privacy.html
+- Sitemap: https://bitwraith21.github.io/sitemap.xml
+
+The website is a static portfolio and download hub. It has no sign-up, login, contact form, comments, checkout, advertising, analytics or tracking pixels. It does not set its own cookies or use browser storage. Fonts, JavaScript and 3D assets are served from the same site. GitHub Pages provides hosting and may process standard server-request information under GitHub's privacy statement.
+
+Links to GitHub, Ko-fi and YouTube are external. Those services are only contacted when a visitor follows a link. The linked applications are separate software projects; their own documentation describes the files, settings and data they handle locally.
+
+## Contact and support
+
+- GitHub: https://github.com/bitwraith21
+- Ko-fi: https://ko-fi.com/bitwraith21
+
+For corrections or website questions, contact bitwraith21 on GitHub or open an issue at https://github.com/bitwraith21/bitwraith21.github.io/issues.

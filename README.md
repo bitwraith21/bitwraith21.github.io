@@ -35,9 +35,19 @@ Then open <http://127.0.0.1:8123/>. There is no build step and no runtime packag
 - `assets/vendor/three/` — vendored Three.js and the two addons used
 - `assets/fonts/` — Instrument Sans and Instrument Serif
 - `assets/og*.jpg` — social preview cards for the homepage and each project
-- `assets/css/site.css` and the scene modules are linked with a cache-busting version (`?v=20261127-theme`); bump it in the HTML and scene imports when changing shared assets.
+- `robots.txt`, `sitemap.xml` — crawl permissions and canonical page discovery
+- `llms.txt`, `llms-full.txt` — concise and detailed site summaries for AI assistants and answer engines
+- Shared CSS and JavaScript links use cache-busting query versions; bump the relevant versions when changing those files.
 
 Three.js is MIT licensed; the font files are under the SIL Open Font License. Their license files live beside the assets. There is no analytics, tracking, or third-party runtime request.
+
+## Search and AI discovery
+
+Every indexable page has a canonical URL, an explicit robots directive, Open Graph and Twitter card metadata, and JSON-LD. The homepage includes `WebSite`, `Person`, `CollectionPage`, `ItemList` and a visible FAQ with matching `FAQPage` data. Project pages include `SoftwareApplication`, `WebPage` and `BreadcrumbList` data.
+
+Canonical URLs and sitemap entries currently use `https://bitwraith21.github.io/`. If a custom domain is added, update the canonical, `og:url`, JSON-LD, sitemap and robots entries to match.
+
+After deploying, submit `sitemap.xml` in Google Search Console and Bing Webmaster Tools, verify ownership, and request indexing for the homepage and each project page. AI systems can also use `llms.txt`; support for that convention varies, so normal crawlable content and structured data remain the primary signals.
 
 ## Deployment
 

@@ -1,0 +1,39 @@
+# bitwraith21
+
+> Independent, local-first software for OBS studios, radio playout, local phone cameras and Excel. The collection includes four tools: OBS Control Toolkit, Station Pilot, IMAGELOCAL for Excel and LAN Lens.
+
+Canonical site: https://bitwraith21.github.io/
+Last updated: 2026-11-28
+
+## Tools
+
+- [OBS Control Toolkit](https://bitwraith21.github.io/obs-controls-toolkit.html): OBS Studio docks for PTZ camera control, broadcast graphics, video rundown and a production clock. Windows and macOS. Source: https://github.com/bitwraith21/obs-controls-toolkit
+- [Station Pilot](https://bitwraith21.github.io/station-pilot.html): An offline radio playout workstation with two decks, scheduling, audio processing, local storage and an optional OBS browser dock. Windows, macOS and Linux. Source: https://github.com/bitwraith21/station-pilot
+- [IMAGELOCAL for Excel](https://bitwraith21.github.io/IMAGELOCAL-Excel-Addin.html): A VBA add-in for Windows desktop Excel that turns a local image path into a fitted picture inside a cell using `=IMAGELOCAL(A2)`. Source: https://github.com/bitwraith21/IMAGELOCAL-Excel-Addin
+- [LAN Lens](https://bitwraith21.github.io/lan-lens.html): An OBS plugin and phone camera app that sends camera and microphone feeds over WebRTC on a local network, supporting up to 32 feeds. Windows, OBS Studio 33.0.1+. Source: https://github.com/bitwraith21/lan-lens
+
+## Facts
+
+- The tools are independent, practical utilities for live production and the desk.
+- Local-first behavior is a priority: files, devices and data stay on the user's machine when the job allows it.
+- Source, release downloads, setup notes and issue trackers are hosted on GitHub at https://github.com/bitwraith21.
+- Station Pilot is licensed GPL-3.0, IMAGELOCAL is Apache-2.0 and LAN Lens is GPL-2.0. License details are in each repository.
+- OBS Control Toolkit uses OBS Studio and OBS WebSocket; the repository contains its source and setup notes.
+- The website is an English-language static site hosted on GitHub Pages. It has no accounts, analytics, advertising, tracking pixels or tracking cookies.
+- The website's privacy policy is at https://bitwraith21.github.io/privacy.html.
+
+## Key pages
+
+- [Home](https://bitwraith21.github.io/)
+- [OBS Control Toolkit](https://bitwraith21.github.io/obs-controls-toolkit.html)
+- [Station Pilot](https://bitwraith21.github.io/station-pilot.html)
+- [IMAGELOCAL for Excel](https://bitwraith21.github.io/IMAGELOCAL-Excel-Addin.html)
+- [LAN Lens](https://bitwraith21.github.io/lan-lens.html)
+- [Privacy policy](https://bitwraith21.github.io/privacy.html)
+- [Sitemap](https://bitwraith21.github.io/sitemap.xml)
+
+## Optional
+
+- [Full AI-readable details](https://bitwraith21.github.io/llms-full.txt)
+- [GitHub profile](https://github.com/bitwraith21)
+- [Ko-fi support page](https://ko-fi.com/bitwraith21)
