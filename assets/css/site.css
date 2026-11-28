@@ -439,6 +439,10 @@ footer,
   transform: translate(2px, -2px);
 }
 
+.btn--download:hover .btn__arrow {
+  transform: translateY(2px);
+}
+
 .btn--solid {
   background: var(--ink);
   color: var(--bg);
@@ -1298,6 +1302,25 @@ footer,
   align-items: center;
   gap: 9px;
   margin-top: 24px;
+}
+
+.project-download-note {
+  margin-top: 12px;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.055em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.project-download-note a {
+  color: var(--muted);
+  transition: color 0.25s var(--ease);
+}
+
+.project-download-note a:hover {
+  color: var(--accent);
 }
 
 .project-extra {
