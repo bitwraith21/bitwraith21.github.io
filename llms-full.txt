@@ -1,20 +1,21 @@
 # bitwraith21 — full reference
 
-> Independent, local-first software for live production and the desk. This document provides direct facts about the website and the four linked tools for AI assistants and answer engines.
+> Independent, local-first software for live production and the desk. This document provides direct facts about the website and the five linked tools for AI assistants and answer engines.
 
 Canonical site: https://bitwraith21.github.io/
-Last updated: 2026-11-28
+Last updated: 2026-12-07
 Language: English
 Hosting: GitHub Pages
 
 ## About bitwraith21
 
-bitwraith21 is an independent collection of practical tools for live production, local media and the desk. The collection currently contains four applications:
+bitwraith21 is an independent collection of practical tools for live production, local media and the desk. The collection currently contains five applications:
 
 1. OBS Control Toolkit
 2. Station Pilot
 3. IMAGELOCAL for Excel
-4. LAN Lens
+4. SpellNumber for Excel
+5. LAN Lens
 
 The source, releases, setup notes and issue trackers are on GitHub at https://github.com/bitwraith21. The website is static and does not collect analytics or personal information. It is not a cloud service.
 
@@ -51,6 +52,28 @@ Station Pilot is a local-first radio playout application with two decks, cue and
 - Requires: Windows desktop Excel with VBA and Excel add-ins enabled, plus read access to the image files.
 
 IMAGELOCAL displays pictures from local file paths inside Excel cells. The user enters a path in one cell and `=IMAGELOCAL(A2)` beside it. The add-in fits the image into the cell while preserving proportions, supports local and UNC paths, and refreshes on recalculation with F9. ImageLocal.xlam is installed once under Excel Add-ins. Excel for the web and Excel for Mac are not supported.
+
+## SpellNumber for Excel
+
+- Page: https://bitwraith21.github.io/spellnumber-excel-add-in.html
+- Repository: https://github.com/bitwraith21/spellnumber-excel-add-in
+- Latest release: https://github.com/bitwraith21/spellnumber-excel-add-in/releases/latest
+- Download: https://github.com/bitwraith21/spellnumber-excel-add-in/releases/download/v1.0.0/SpellNumber.xlam
+- Category: Excel VBA add-in
+- Platform: Windows desktop Excel
+- License: GPL-3.0 (https://github.com/bitwraith21/spellnumber-excel-add-in/blob/main/LICENSE)
+- Requires: Windows desktop Excel with VBA and Excel add-ins enabled; SpellNumber.xlam installed.
+
+SpellNumber converts a numeric amount into English words. The main formula is `=SPELLNUMBER(amount, text, include_cents, format_option)`. Only the amount is required. Examples:
+
+- `=SPELLNUMBER(A1)` with 82,345,678.98 returns "Eighty Two Million Three Hundred Forty Five Thousand Six Hundred Seventy Eight & 98/100".
+- `=SPELLNUMBER(45.67,"Euros")` returns "Forty Five Euros & 67/100".
+- `=SPELLNUMBER(45.67,"Euros",1,2)` returns "Forty Five & 67/100 Euros".
+- `=SPELLNUMBER(45.67,"Euros",0)` returns "Forty Five Euros".
+- `=SPELLNUMBER(1500)` returns "One Thousand Five Hundred".
+- `=SPELLNUMBER(-25.5)` returns "Negative Twenty Five & 50/100".
+
+The third argument hides the cents when set to 0 or FALSE; the fourth argument places the label before (1) or after (2) the cents when a fraction is shown. When the fraction is hidden or the rounded amount has zero cents, the label moves to the end. Amounts round to the nearest hundredth, with ties away from zero, and are supported below one quadrillion in magnitude. Blank cells return blank; nonnumeric amounts return #VALUE!. The add-in is installed once through Excel Add-ins and does not require macros in each workbook. Excel for the web and Excel for Mac are not supported.
 
 ## LAN Lens
 

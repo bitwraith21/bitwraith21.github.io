@@ -1,8 +1,8 @@
 # bitwraith21 site
 
-A small, static site for four tools: OBS Control Toolkit, Station Pilot, IMAGELOCAL for Excel, and LAN Lens.
+A small, static site for five tools: OBS Control Toolkit, Station Pilot, IMAGELOCAL for Excel, SpellNumber for Excel, and LAN Lens.
 
-Each project has its own page and an interactive Three.js scene. The homepage arranges the four projects as a 3D index.
+Each project has its own page and an interactive Three.js scene. The homepage arranges the five projects as a 3D index.
 
 ## Pages
 
@@ -12,6 +12,7 @@ Each project has its own page and an interactive Three.js scene. The homepage ar
 | `obs-controls-toolkit.html` | OBS Control Toolkit |
 | `station-pilot.html` | Station Pilot |
 | `IMAGELOCAL-Excel-Addin.html` | IMAGELOCAL for Excel |
+| `spellnumber-excel-add-in.html` | SpellNumber for Excel |
 | `lan-lens.html` | LAN Lens |
 | `privacy.html` | General website privacy policy |
 | `404.html` | Custom not-found page for GitHub Pages |
@@ -30,11 +31,12 @@ Then open <http://127.0.0.1:8123/>. There is no build step and no runtime packag
 
 - `assets/css/site.css` — type, layout, stage styling and responsive rules
 - `assets/js/stage.js` — shared Three.js stage, camera, input and render loop
-- `assets/js/*-scene.js` — the five scenes
+- `assets/js/*-scene.js` — the six scenes
 - `assets/js/textures.js` — procedural Canvas textures and screens
 - `assets/vendor/three/` — vendored Three.js and the two addons used
 - `assets/fonts/` — Instrument Sans and Instrument Serif
 - `assets/og*.jpg` — social preview cards for the homepage and each project
+- `assets/fallback-home.jpg` — static poster for the homepage stage when JavaScript or WebGL is unavailable
 - `robots.txt`, `sitemap.xml` — crawl permissions and canonical page discovery
 - `llms.txt`, `llms-full.txt` — concise and detailed site summaries for AI assistants and answer engines
 - Shared CSS and JavaScript links use cache-busting query versions; bump the relevant versions when changing those files.
@@ -53,4 +55,4 @@ After deploying, submit `sitemap.xml` in Google Search Console and Bing Webmaste
 
 `.github/workflows/static.yml` publishes the repository root to GitHub Pages on pushes to `main`.
 
-Every page works without the 3D scene as long as JavaScript is available; if WebGL is unavailable, the stage shows a written fallback. If JavaScript is unavailable entirely, the `<noscript>` fallback for each stage is shown.
+Every page works without the 3D scene as long as JavaScript is available. The stages render a static poster and message from first paint, then hand over to the interactive scene only after the first WebGL frame. The poster remains in place if JavaScript or WebGL is unavailable, so no stage depends on the 3D runtime to show a usable preview.

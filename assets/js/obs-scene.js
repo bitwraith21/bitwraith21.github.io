@@ -13,8 +13,8 @@ import {
   prefersReducedMotion,
   fitCamera,
   damp,
-} from "./stage.js?v=20261127-theme";
-import { paintBroadcast } from "./textures.js?v=20261127-theme";
+} from "./stage.js?v=20261207-spell";
+import { paintBroadcast } from "./textures.js?v=20261207-spell";
 
 const canvas = document.querySelector("[data-obs-scene]");
 

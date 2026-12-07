@@ -13,8 +13,8 @@ import {
   prefersReducedMotion,
   fitCamera,
   damp,
-} from "./stage.js?v=20261127-theme";
-import { paintViewfinder, roundedRect } from "./textures.js?v=20261127-theme";
+} from "./stage.js?v=20261207-spell";
+import { paintViewfinder, roundedRect } from "./textures.js?v=20261207-spell";
 
 function paintReceiverLabel(ctx, width, height) {
   ctx.clearRect(0, 0, width, height);

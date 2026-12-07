@@ -38,6 +38,39 @@ function setFont(ctx, weight, size, family = SANS, style = "normal") {
   ctx.font = `${style} ${weight} ${size}px ${family}`;
 }
 
+function wrapLines(ctx, text, maxWidth, maxLines = 3) {
+  const words = text.split(/\s+/).filter(Boolean);
+  const lines = [];
+  let line = "";
+
+  for (const word of words) {
+    const candidate = line ? `${line} ${word}` : word;
+    if (line && ctx.measureText(candidate).width > maxWidth) {
+      lines.push(line);
+      line = word;
+      if (lines.length === maxLines) break;
+    } else {
+      line = candidate;
+    }
+  }
+
+  if (line && lines.length < maxLines) lines.push(line);
+
+  if (lines.length === maxLines) {
+    const typed = lines.join(" ");
+    const source = words.join(" ");
+    if (typed.length < source.length) {
+      let last = lines[maxLines - 1];
+      while (last.length > 1 && ctx.measureText(`${last}…`).width > maxWidth) {
+        last = last.slice(0, -1);
+      }
+      lines[maxLines - 1] = `${last.trimEnd()}…`;
+    }
+  }
+
+  return lines;
+}
+
 /**
  * Abstract broadcast still used on the OBS monitor.
  */
@@ -640,6 +673,226 @@ export function paintSpreadsheet(ctx, width, height) {
 
   // Paper texture.
   grain(ctx, width, height, 0.045, 31);
+}
+
+/**
+ * The main amount card used by SpellNumber for Excel.
+ */
+export function paintSpellCard(
+  ctx,
+  width,
+  height,
+  {
+    amount = "82,345,678.98",
+    words = "Eighty Two Million Three Hundred Forty Five Thousand Six Hundred Seventy Eight & 98/100",
+    formula = "=SPELLNUMBER(A1)",
+    cents = "98/100 CENTS",
+  } = {}
+) {
+  const accent = "#c08bff";
+  const pad = width * 0.072;
+  const radius = width * 0.036;
+
+  ctx.clearRect(0, 0, width, height);
+
+  ctx.save();
+  roundedRect(ctx, 0, 0, width, height, radius);
+  ctx.clip();
+
+  const base = ctx.createLinearGradient(0, 0, width, height);
+  base.addColorStop(0, "#151033");
+  base.addColorStop(0.46, "#0a0822");
+  base.addColorStop(1, "#03040f");
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, width, height);
+
+  // A little ledger structure behind the content.
+  ctx.strokeStyle = "rgba(211,198,255,0.055)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let i = 1; i < 6; i += 1) {
+    const y = (height / 6) * i;
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
+  }
+  for (let i = 1; i < 8; i += 1) {
+    const x = (width / 8) * i;
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, height);
+  }
+  ctx.stroke();
+
+  const bloom = ctx.createRadialGradient(
+    width * 0.86,
+    height * 0.1,
+    0,
+    width * 0.86,
+    height * 0.1,
+    width * 0.64
+  );
+  bloom.addColorStop(0, "rgba(109,70,255,0.3)");
+  bloom.addColorStop(0.42, "rgba(192,139,255,0.08)");
+  bloom.addColorStop(1, "rgba(192,139,255,0)");
+  ctx.fillStyle = bloom;
+  ctx.fillRect(0, 0, width, height);
+
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+
+  // Header.
+  ctx.fillStyle = accent;
+  setFont(ctx, 600, height * 0.027, MONO);
+  ctx.letterSpacing = "2px";
+  ctx.fillText("SPELLNUMBER / EXCEL", pad, height * 0.105);
+
+  ctx.textAlign = "right";
+  ctx.fillStyle = "rgba(229,239,255,0.48)";
+  setFont(ctx, 500, height * 0.024, MONO);
+  ctx.letterSpacing = "1px";
+  ctx.fillText("AMOUNT → WORDS", width - pad, height * 0.105);
+
+  // Amount.
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#f2f7ff";
+  setFont(ctx, 500, height * 0.175, SANS);
+  ctx.letterSpacing = "-2px";
+  ctx.fillText(amount, pad, height * 0.36);
+
+  // A faint oversized ampersand as a watermark.
+  ctx.save();
+  ctx.globalAlpha = 0.07;
+  ctx.fillStyle = accent;
+  setFont(ctx, 400, height * 0.65, SERIF, "italic");
+  ctx.textAlign = "right";
+  ctx.fillText("&", width - pad * 0.64, height * 0.65);
+  ctx.restore();
+
+  // Rule and label.
+  ctx.strokeStyle = "rgba(222,238,255,0.16)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(pad, height * 0.49);
+  ctx.lineTo(width - pad, height * 0.49);
+  ctx.stroke();
+
+  ctx.fillStyle = accent;
+  setFont(ctx, 600, height * 0.026, MONO);
+  ctx.letterSpacing = "1.8px";
+  ctx.fillText("WRITTEN OUT", pad, height * 0.55);
+
+  // Spelled amount.
+  const wordsSize = height * 0.068;
+  setFont(ctx, 500, wordsSize, SANS);
+  ctx.letterSpacing = "-0.4px";
+  const lines = wrapLines(ctx, words, width - pad * 2, 3);
+  ctx.fillStyle = "rgba(238,244,255,0.92)";
+  lines.forEach((line, index) => {
+    ctx.fillText(line, pad, height * 0.635 + index * height * 0.083);
+  });
+
+  // Bottom rail.
+  const railY = height * 0.905;
+  ctx.fillStyle = "rgba(229,239,255,0.42)";
+  setFont(ctx, 500, height * 0.023, MONO);
+  ctx.letterSpacing = "0.5px";
+  ctx.textAlign = "left";
+  ctx.fillText(formula, pad, railY);
+
+  const chipText = cents;
+  setFont(ctx, 600, height * 0.022, MONO);
+  ctx.letterSpacing = "1px";
+  const chipWidth = ctx.measureText(chipText).width + height * 0.075;
+  const chipHeight = height * 0.058;
+  const chipX = width - pad - chipWidth;
+  roundedRect(ctx, chipX, railY - chipHeight / 2, chipWidth, chipHeight, chipHeight / 2);
+  ctx.fillStyle = "rgba(192,139,255,0.12)";
+  ctx.fill();
+  ctx.strokeStyle = "rgba(192,139,255,0.36)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.fillStyle = accent;
+  ctx.textAlign = "center";
+  ctx.fillText(chipText, chipX + chipWidth / 2, railY + 1);
+
+  // Corner marks.
+  ctx.strokeStyle = "rgba(229,239,255,0.22)";
+  ctx.lineWidth = 2;
+  const corner = height * 0.045;
+  ctx.beginPath();
+  ctx.moveTo(pad * 0.62, height * 0.18);
+  ctx.lineTo(pad * 0.62, height * 0.13);
+  ctx.lineTo(pad * 0.62 + corner, height * 0.13);
+  ctx.moveTo(width - pad * 0.62, height * 0.87);
+  ctx.lineTo(width - pad * 0.62, height * 0.92);
+  ctx.lineTo(width - pad * 0.62 - corner, height * 0.92);
+  ctx.stroke();
+
+  ctx.restore();
+
+  roundedRect(ctx, 1, 1, width - 2, height - 2, radius);
+  ctx.strokeStyle = "rgba(213,198,255,0.25)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  grain(ctx, width, height, 0.035, 79);
+  ctx.letterSpacing = "0px";
+}
+
+/**
+ * Small example card for SpellNumber's floating case chips.
+ */
+export function paintSpellChip(ctx, width, height, { amount, words, index = 1 }) {
+  const accent = "#c08bff";
+  const pad = width * 0.085;
+
+  ctx.clearRect(0, 0, width, height);
+  roundedRect(ctx, 0, 0, width, height, width * 0.07);
+  ctx.save();
+  ctx.clip();
+
+  const base = ctx.createLinearGradient(0, 0, width, height);
+  base.addColorStop(0, "#161139");
+  base.addColorStop(1, "#050617");
+  ctx.fillStyle = base;
+  ctx.fillRect(0, 0, width, height);
+
+  ctx.fillStyle = "rgba(192,139,255,0.16)";
+  ctx.fillRect(0, 0, width, height * 0.018);
+
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "rgba(229,239,255,0.46)";
+  setFont(ctx, 500, height * 0.065, MONO);
+  ctx.letterSpacing = "1.2px";
+  ctx.fillText(`CASE / 0${index}`, pad, height * 0.17);
+
+  ctx.fillStyle = "#f2f7ff";
+  setFont(ctx, 500, height * 0.25, SANS);
+  ctx.letterSpacing = "-0.8px";
+  ctx.fillText(amount, pad, height * 0.42);
+
+  ctx.strokeStyle = "rgba(192,139,255,0.34)";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(pad, height * 0.57);
+  ctx.lineTo(width - pad, height * 0.57);
+  ctx.stroke();
+
+  setFont(ctx, 500, height * 0.085, MONO);
+  ctx.letterSpacing = "0.2px";
+  ctx.fillStyle = accent;
+  const lines = wrapLines(ctx, words.toUpperCase(), width - pad * 2, 3);
+  lines.forEach((line, lineIndex) => {
+    ctx.fillText(line, pad, height * 0.69 + lineIndex * height * 0.105);
+  });
+
+  ctx.restore();
+
+  roundedRect(ctx, 1, 1, width - 2, height - 2, width * 0.07);
+  ctx.strokeStyle = "rgba(213,198,255,0.24)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.letterSpacing = "0px";
 }
 
 /**

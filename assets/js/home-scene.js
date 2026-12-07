@@ -14,13 +14,14 @@ import {
   prefersReducedMotion,
   clamp,
   damp,
-} from "./stage.js?v=20261127-theme";
+} from "./stage.js?v=20261207-spell";
 import {
   paintBroadcast,
   paintPhotoTile,
   paintSpreadsheet,
   paintRecordLabel,
-} from "./textures.js?v=20261127-theme";
+  paintSpellCard,
+} from "./textures.js?v=20261207-spell";
 
 const canvas = document.querySelector("[data-home-scene]");
 
@@ -438,6 +439,90 @@ if (canvas) {
     }
 
     /* ------------------------------------------------------------
+       SpellNumber form
+       ------------------------------------------------------------ */
+
+    function buildSpell() {
+      const group = new THREE.Group();
+      const glow = makeGlowSprite(0xc08bff, 2.45, 0.14);
+      glow.position.set(0, 0, -0.55);
+      group.add(glow);
+
+      const backPlate = new THREE.Mesh(
+        roundedBox(1.76, 1.16, 0.035, 0.06, 3),
+        makeMatte(0x0b0820, 0.56)
+      );
+      backPlate.position.set(-0.08, 0.06, -0.07);
+      backPlate.rotation.z = 0.04;
+      group.add(backPlate);
+
+      const chromeEdge = new THREE.Mesh(
+        roundedBox(1.84, 1.24, 0.05, 0.08, 3),
+        makeChrome(0xcfc0ea, 0.28)
+      );
+      chromeEdge.position.z = -0.045;
+      group.add(chromeEdge);
+
+      const surface = makeCanvasSurface(1024, 640, (ctx, width, height) =>
+        paintSpellCard(ctx, width, height)
+      );
+      refreshers.push(() =>
+        surface.draw((ctx, width, height) => paintSpellCard(ctx, width, height))
+      );
+
+      const face = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.64, 1.025),
+        makeScreenMaterial(surface.texture)
+      );
+      face.position.z = 0.055;
+      group.add(face);
+
+      // A small struck coin makes the cents part legible at index scale.
+      const coin = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.17, 0.17, 0.045, 40),
+        makeChrome(0xddcdf7, 0.18)
+      );
+      coin.rotation.set(Math.PI / 2, 0, 0.28);
+      coin.position.set(0.78, 0.52, 0.2);
+      group.add(coin);
+
+      const coinInner = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.115, 0.115, 0.05, 40),
+        makeMatte(0x2b1853, 0.42)
+      );
+      coinInner.rotation.set(Math.PI / 2, 0, 0.28);
+      coinInner.position.set(0.78, 0.52, 0.215);
+      group.add(coinInner);
+
+      const coinMark = new THREE.Mesh(
+        new THREE.TorusGeometry(0.058, 0.008, 8, 36),
+        new THREE.MeshBasicMaterial({
+          color: 0xc08bff,
+          transparent: true,
+          opacity: 0.92,
+          toneMapped: false,
+        })
+      );
+      coinMark.rotation.z = 0.28;
+      coinMark.position.set(0.78, 0.52, 0.245);
+      group.add(coinMark);
+
+      group.scale.setScalar(0.92);
+      group.rotation.set(-0.03, 0.16, 0.018);
+
+      return {
+        group,
+        glow,
+        refreshers: [
+          () =>
+            surface.draw((ctx, width, height) =>
+              paintSpellCard(ctx, width, height)
+            ),
+        ],
+      };
+    }
+
+    /* ------------------------------------------------------------
        LAN Lens form
        ------------------------------------------------------------ */
 
@@ -605,6 +690,14 @@ if (canvas) {
         builder: buildExcel,
       },
       {
+        key: "spell",
+        title: "SpellNumber for Excel",
+        url: "spellnumber-excel-add-in.html",
+        position: [0, 1.76, 0.24],
+        phase: 5.8,
+        builder: buildSpell,
+      },
+      {
         key: "lan",
         title: "LAN Lens",
         url: "lan-lens.html",
@@ -718,7 +811,7 @@ if (canvas) {
       if (!readout) return;
 
       if (index < 0) {
-        readout.textContent = "04 objects / select to open";
+        readout.textContent = "05 objects / select to open";
         return;
       }
 
