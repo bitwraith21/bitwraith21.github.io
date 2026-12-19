@@ -3,12 +3,12 @@
 > Independent, local-first software for OBS studios, radio playout, local phone cameras and Excel. The collection includes five tools: OBS Control Toolkit, Station Pilot, IMAGELOCAL for Excel, SpellNumber for Excel and LAN Lens.
 
 Canonical site: https://bitwraith21.github.io/
-Last updated: 2026-12-07
+Last updated: 2026-12-19
 
 ## Tools
 
 - [OBS Control Toolkit](https://bitwraith21.github.io/obs-controls-toolkit.html): OBS Studio docks for PTZ camera control, broadcast graphics, video rundown and a production clock. Windows and macOS. Source: https://github.com/bitwraith21/obs-controls-toolkit
-- [Station Pilot](https://bitwraith21.github.io/station-pilot.html): An offline radio playout workstation with two decks, scheduling, audio processing, local storage and an optional OBS browser dock. Windows, macOS and Linux. Source: https://github.com/bitwraith21/station-pilot
+- [Station Pilot](https://bitwraith21.github.io/station-pilot.html): An offline radio playout workstation with two decks, scheduling, audio processing, local storage and an optional OBS browser dock. Windows, macOS and Linux on x64 and ARM64. Source: https://github.com/bitwraith21/station-pilot
 - [IMAGELOCAL for Excel](https://bitwraith21.github.io/IMAGELOCAL-Excel-Addin.html): A VBA add-in for Windows desktop Excel that turns a local image path into a fitted picture inside a cell using `=IMAGELOCAL(A2)`. Source: https://github.com/bitwraith21/IMAGELOCAL-Excel-Addin
 - [SpellNumber for Excel](https://bitwraith21.github.io/spellnumber-excel-add-in.html): A VBA add-in for Windows desktop Excel that writes numeric amounts in English, with optional label text, a cents fraction and two output formats using `=SPELLNUMBER(A1)`. Source: https://github.com/bitwraith21/spellnumber-excel-add-in
 - [LAN Lens](https://bitwraith21.github.io/lan-lens.html): An OBS plugin and phone camera app that sends camera and microphone feeds over WebRTC on a local network, supporting up to 32 feeds. Windows, OBS Studio 33.0.1+. Source: https://github.com/bitwraith21/lan-lens

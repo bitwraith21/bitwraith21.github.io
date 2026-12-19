@@ -3,7 +3,7 @@
 > Independent, local-first software for live production and the desk. This document provides direct facts about the website and the five linked tools for AI assistants and answer engines.
 
 Canonical site: https://bitwraith21.github.io/
-Last updated: 2026-12-07
+Last updated: 2026-12-19
 Language: English
 Hosting: GitHub Pages
 
@@ -36,7 +36,7 @@ OBS Control Toolkit adds practical production controls to OBS Studio. It include
 - Repository: https://github.com/bitwraith21/station-pilot
 - Latest release: https://github.com/bitwraith21/station-pilot/releases/latest
 - Category: Offline radio playout workstation
-- Platforms: Windows 10/11, macOS and Linux
+- Platforms: Windows 10/11 (x64 or ARM64), macOS (Intel or Apple silicon) and Linux (x64 or ARM64)
 - License: GPL-3.0 (https://github.com/bitwraith21/station-pilot/blob/main/LICENSE)
 
 Station Pilot is a local-first radio playout application with two decks, cue and mixing controls, speed and key lock, drag-to-scratch, scheduling and fallback rotation. Its audio chain includes a high-pass filter, three-band EQ, compressor and sample-peak limiter with presets. Audio files stay in their original locations; the library, queue, schedules and playback history are stored locally. It can also run as an OBS browser dock.
@@ -93,7 +93,7 @@ LAN Lens turns phones into additional OBS cameras. Pairing uses a QR code or a s
 - Privacy policy: https://bitwraith21.github.io/privacy.html
 - Sitemap: https://bitwraith21.github.io/sitemap.xml
 
-The website is a static portfolio and download hub. It has no sign-up, login, contact form, comments, checkout, advertising, analytics or tracking pixels. It does not set its own cookies or use browser storage. Fonts, JavaScript and 3D assets are served from the same site. GitHub Pages provides hosting and may process standard server-request information under GitHub's privacy statement.
+The website is a static portfolio and download hub. Its download buttons detect the visitor's operating system and processor architecture locally in the browser and offer the matching installer from the latest public GitHub release. No detection data is stored or sent. The site has no sign-up, login, contact form, comments, checkout, advertising, analytics or tracking pixels. It does not set its own cookies or use browser storage. Fonts, JavaScript and 3D assets are served from the same site. GitHub Pages provides hosting and may process standard server-request information under GitHub's privacy statement.
 
 Links to GitHub, Ko-fi and YouTube are external. Those services are only contacted when a visitor follows a link. The linked applications are separate software projects; their own documentation describes the files, settings and data they handle locally.
 

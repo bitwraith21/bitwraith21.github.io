@@ -30,6 +30,7 @@ Then open <http://127.0.0.1:8123/>. There is no build step and no runtime packag
 ## Structure
 
 - `assets/css/site.css` — type, layout, stage styling and responsive rules
+- `assets/js/common.js` — navigation, static fallbacks and device-aware download selection
 - `assets/js/stage.js` — shared Three.js stage, camera, input and render loop
 - `assets/js/*-scene.js` — the six scenes
 - `assets/js/textures.js` — procedural Canvas textures and screens
@@ -41,7 +42,13 @@ Then open <http://127.0.0.1:8123/>. There is no build step and no runtime packag
 - `llms.txt`, `llms-full.txt` — concise and detailed site summaries for AI assistants and answer engines
 - Shared CSS and JavaScript links use cache-busting query versions; bump the relevant versions when changing those files.
 
-Three.js is MIT licensed; the font files are under the SIL Open Font License. Their license files live beside the assets. There is no analytics, tracking, or third-party runtime request.
+Three.js is MIT licensed; the font files are under the SIL Open Font License. Their license files live beside the assets. Fonts and 3D libraries are self-hosted. The download picker reads public GitHub release data at runtime; the device detection result stays in the page and is not stored.
+
+## Device-aware downloads
+
+`assets/js/common.js` detects Windows, macOS, Linux and mobile operating systems, plus x64, ARM64 and other architectures where the browser exposes them. It prefers low-entropy and high-entropy Client Hints, then falls back to the user agent and, on macOS, an explicit Apple M-series or Intel/AMD GPU renderer name. When the Mac architecture cannot be determined, the page asks the visitor to choose instead of guessing.
+
+The latest GitHub release is read for each project. The main download button is matched to the detected OS and architecture. Windows ARM64 visitors to a project with only an x64 build, and visitors whose architecture is unknown but has one available build, get a clear notice describing which file is being offered. When several computer downloads are available, an **All downloads** list shows every asset. No detection data is stored or sent; the page only requests public release metadata from GitHub.
 
 ## Search and AI discovery
 
