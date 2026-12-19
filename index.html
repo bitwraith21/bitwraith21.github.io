@@ -33,7 +33,7 @@
   <link rel="icon" href="assets/favicon.svg?v=20261127-theme" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261219-spacing">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261219-equal">
   <script type="importmap">
     {
       "imports": {
@@ -324,93 +324,117 @@
           <p class="section-head__aside">Each project started with a real desk problem. Browse the full collection—source, releases and setup notes included.</p>
         </div>
 
-        <ol class="project-list">
-          <li>
-            <a class="project-row" href="obs-controls-toolkit.html" style="--row-accent: #7a9cff">
-              <span class="project-row__num" aria-hidden="true">01</span>
-              <div class="project-row__main">
-                <div class="project-row__title-row">
-                  <span class="project-row__dot" aria-hidden="true"></span>
-                  <h3 class="project-row__title">OBS Control Toolkit</h3>
-                </div>
-                <p class="project-row__desc">PTZ camera control, broadcast graphics, a video rundown and a production clock, docked directly inside OBS Studio.</p>
-              </div>
-              <span class="project-row__meta">
-                <span class="live">Broadcast</span>
-                <span>Windows / macOS</span>
-              </span>
-              <span class="project-row__arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li>
-            <a class="project-row" href="station-pilot.html" style="--row-accent: #58eaff">
-              <span class="project-row__num" aria-hidden="true">02</span>
-              <div class="project-row__main">
-                <div class="project-row__title-row">
-                  <span class="project-row__dot" aria-hidden="true"></span>
-                  <h3 class="project-row__title">Station Pilot</h3>
-                </div>
-                <p class="project-row__desc">An offline radio playout workstation with two decks, scheduling, processing and an optional OBS browser dock.</p>
-              </div>
-              <span class="project-row__meta">
-                <span class="live">Playout</span>
-                <span>Windows / macOS / Linux</span>
-              </span>
-              <span class="project-row__arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li>
-            <a class="project-row" href="IMAGELOCAL-Excel-Addin.html" style="--row-accent: #b5a0ff">
-              <span class="project-row__num" aria-hidden="true">03</span>
-              <div class="project-row__main">
-                <div class="project-row__title-row">
-                  <span class="project-row__dot" aria-hidden="true"></span>
-                  <h3 class="project-row__title">IMAGELOCAL for Excel</h3>
-                </div>
-                <p class="project-row__desc">A one-formula Excel add-in that turns local file paths into proportionally fitted pictures inside cells.</p>
-              </div>
-              <span class="project-row__meta">
-                <span class="live">Spreadsheets</span>
-                <span>Windows Excel</span>
-              </span>
-              <span class="project-row__arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li>
-            <a class="project-row" href="spellnumber-excel-add-in.html" style="--row-accent: #c08bff">
-              <span class="project-row__num" aria-hidden="true">04</span>
-              <div class="project-row__main">
-                <div class="project-row__title-row">
-                  <span class="project-row__dot" aria-hidden="true"></span>
-                  <h3 class="project-row__title">SpellNumber for Excel</h3>
-                </div>
-                <p class="project-row__desc">A one-formula Excel add-in that writes numeric amounts in English, with optional cent fractions and label text.</p>
-              </div>
-              <span class="project-row__meta">
-                <span class="live">Spreadsheets</span>
-                <span>Windows Excel</span>
-              </span>
-              <span class="project-row__arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-          <li>
-            <a class="project-row" href="lan-lens.html" style="--row-accent: #9fc6ff">
-              <span class="project-row__num" aria-hidden="true">05</span>
-              <div class="project-row__main">
-                <div class="project-row__title-row">
-                  <span class="project-row__dot" aria-hidden="true"></span>
-                  <h3 class="project-row__title">LAN Lens</h3>
-                </div>
-                <p class="project-row__desc">Wireless phone cameras for OBS, streamed directly across your local network over WebRTC. No cloud, no capture cards.</p>
-              </div>
-              <span class="project-row__meta">
-                <span class="live">Cameras</span>
-                <span>Windows / OBS 33</span>
-              </span>
-              <span class="project-row__arrow" aria-hidden="true">↗</span>
-            </a>
-          </li>
-        </ol>
+        <div class="work-groups">
+          <section class="work-group" id="work-studio" aria-labelledby="work-studio-title">
+            <div class="work-group__head">
+              <h3 class="work-group__title" id="work-studio-title">Studio &amp; playout</h3>
+              <span class="work-group__count">02 projects</span>
+            </div>
+            <ol class="project-list" start="1">
+              <li>
+                <a class="project-row" href="obs-controls-toolkit.html" style="--row-accent: #7a9cff">
+                  <span class="project-row__num" aria-hidden="true">01</span>
+                  <div class="project-row__main">
+                    <div class="project-row__title-row">
+                      <span class="project-row__dot" aria-hidden="true"></span>
+                      <h4 class="project-row__title">OBS Control Toolkit</h4>
+                    </div>
+                    <p class="project-row__desc">PTZ camera control, broadcast graphics, a video rundown and a production clock, docked directly inside OBS Studio.</p>
+                  </div>
+                  <span class="project-row__meta">
+                    <span class="live">Broadcast</span>
+                    <span>Windows / macOS</span>
+                  </span>
+                  <span class="project-row__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="project-row" href="station-pilot.html" style="--row-accent: #58eaff">
+                  <span class="project-row__num" aria-hidden="true">02</span>
+                  <div class="project-row__main">
+                    <div class="project-row__title-row">
+                      <span class="project-row__dot" aria-hidden="true"></span>
+                      <h4 class="project-row__title">Station Pilot</h4>
+                    </div>
+                    <p class="project-row__desc">An offline radio playout workstation with two decks, scheduling, processing and an optional OBS browser dock.</p>
+                  </div>
+                  <span class="project-row__meta">
+                    <span class="live">Playout</span>
+                    <span>Windows / macOS / Linux</span>
+                  </span>
+                  <span class="project-row__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ol>
+          </section>
+          <section class="work-group" id="work-excel" aria-labelledby="work-excel-title">
+            <div class="work-group__head">
+              <h3 class="work-group__title" id="work-excel-title">Excel add-ons</h3>
+              <span class="work-group__count">02 add-ins</span>
+            </div>
+            <ol class="project-list" start="3">
+              <li>
+                <a class="project-row" href="IMAGELOCAL-Excel-Addin.html" style="--row-accent: #b5a0ff">
+                  <span class="project-row__num" aria-hidden="true">03</span>
+                  <div class="project-row__main">
+                    <div class="project-row__title-row">
+                      <span class="project-row__dot" aria-hidden="true"></span>
+                      <h4 class="project-row__title">IMAGELOCAL for Excel</h4>
+                    </div>
+                    <p class="project-row__desc">A one-formula Excel add-in that turns local file paths into proportionally fitted pictures inside cells.</p>
+                  </div>
+                  <span class="project-row__meta">
+                    <span class="live">Spreadsheets</span>
+                    <span>Windows Excel</span>
+                  </span>
+                  <span class="project-row__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a class="project-row" href="spellnumber-excel-add-in.html" style="--row-accent: #c08bff">
+                  <span class="project-row__num" aria-hidden="true">04</span>
+                  <div class="project-row__main">
+                    <div class="project-row__title-row">
+                      <span class="project-row__dot" aria-hidden="true"></span>
+                      <h4 class="project-row__title">SpellNumber for Excel</h4>
+                    </div>
+                    <p class="project-row__desc">A one-formula Excel add-in that writes numeric amounts in English, with optional cent fractions and label text.</p>
+                  </div>
+                  <span class="project-row__meta">
+                    <span class="live">Spreadsheets</span>
+                    <span>Windows Excel</span>
+                  </span>
+                  <span class="project-row__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ol>
+          </section>
+          <section class="work-group" id="work-cameras" aria-labelledby="work-cameras-title">
+            <div class="work-group__head">
+              <h3 class="work-group__title" id="work-cameras-title">Local cameras</h3>
+              <span class="work-group__count">01 project</span>
+            </div>
+            <ol class="project-list" start="5">
+              <li>
+                <a class="project-row" href="lan-lens.html" style="--row-accent: #9fc6ff">
+                  <span class="project-row__num" aria-hidden="true">05</span>
+                  <div class="project-row__main">
+                    <div class="project-row__title-row">
+                      <span class="project-row__dot" aria-hidden="true"></span>
+                      <h4 class="project-row__title">LAN Lens</h4>
+                    </div>
+                    <p class="project-row__desc">Wireless phone cameras for OBS, streamed directly across your local network over WebRTC. No cloud, no capture cards.</p>
+                  </div>
+                  <span class="project-row__meta">
+                    <span class="live">Cameras</span>
+                    <span>Windows / OBS 33</span>
+                  </span>
+                  <span class="project-row__arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ol>
+          </section>
+        </div>
       </div>
     </section>
 
