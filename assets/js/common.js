@@ -203,6 +203,23 @@
     return arch;
   }
 
+  const IGNORED_ASSET_EXTENSIONS = new Set([
+    "txt",
+    "md",
+    "sha256",
+    "sha512",
+    "sig",
+    "asc",
+    "json",
+    "yml",
+    "yaml",
+  ]);
+
+  function assetMatchesOs(asset, os) {
+    if (!asset || !os || os === "unknown") return false;
+    return Array.isArray(asset.oses) ? asset.oses.includes(os) : asset.os === os;
+  }
+
   function classifyAsset(asset) {
     if (
       !asset ||
@@ -216,19 +233,27 @@
     const name = asset.name;
     const lower = name.toLowerCase();
     const extension = (lower.match(/\.([a-z0-9]+)$/) || [])[1] || "";
+
+    if (
+      IGNORED_ASSET_EXTENSIONS.has(extension) ||
+      /(?:^|[-_.\s])(sha256|sha512|checksums?)(?:$|[-_.\s])/i.test(lower)
+    ) {
+      return null;
+    }
+
     const isExcel = ["xlam", "xlsm", "xla"].includes(extension);
-    let os = null;
+    const oses = [];
     let arch = null;
 
     if (isExcel) {
-      os = "windows";
-    } else if (/windows|win32|win64|\.msi$|\.exe$/.test(lower)) {
-      os = "windows";
-    } else if (/macos|mac os|osx|darwin|\.dmg$|\.pkg$/.test(lower)) {
-      os = "macos";
-    } else if (/linux|\.appimage$|\.deb$|\.rpm$/.test(lower)) {
-      os = "linux";
+      oses.push("windows");
+    } else {
+      if (/windows|win32|win64|\.msi$|\.exe$/.test(lower)) oses.push("windows");
+      if (/macos|mac os|osx|darwin|\.dmg$|\.pkg$/.test(lower)) oses.push("macos");
+      if (/linux|\.appimage$|\.deb$|\.rpm$/.test(lower)) oses.push("linux");
     }
+
+    const os = oses.length === 1 ? oses[0] : null;
 
     if (!isExcel) {
       if (/universal/i.test(lower)) arch = "universal";
@@ -251,6 +276,7 @@
       url: asset.browser_download_url,
       size: typeof asset.size === "number" ? asset.size : null,
       os,
+      oses,
       arch,
       format,
     };
@@ -314,9 +340,11 @@
 
   function assetName(asset) {
     if (asset.format === "excel") return "Windows desktop Excel";
-    return (
-      `${OS_LABELS[asset.os] || "Other"} ${archName(asset.os, asset.arch)}`.trim() || asset.name
-    );
+    const osText =
+      Array.isArray(asset.oses) && asset.oses.length > 1
+        ? asset.oses.map((os) => OS_LABELS[os] || os).join(" & ")
+        : OS_LABELS[asset.os] || "Other";
+    return `${osText} ${archName(asset.os, asset.arch)}`.trim() || asset.name;
   }
 
   function preferredAsset(assets) {
@@ -335,7 +363,7 @@
       return { status: "unsupported", asset: assets[0], reason: "unknown-os" };
     }
 
-    const osAssets = assets.filter((asset) => asset.os === platform.os);
+    const osAssets = assets.filter((asset) => assetMatchesOs(asset, platform.os));
 
     if (!osAssets.length) {
       if (assets.length > 1) return { status: "chooser", reason: "no-os-asset" };
@@ -467,7 +495,7 @@
     link.rel = "noopener noreferrer";
   }
 
-  function buildPicker(picker, assets, kind, recommended) {
+  function buildPicker(picker, assets, platform, kind, recommended) {
     if (!picker) return;
     if (assets.length < 2) {
       picker.hidden = true;
@@ -476,6 +504,7 @@
 
     const list = picker.querySelector("[data-download-list]");
     const count = picker.querySelector("[data-download-count]");
+    const summaryTitle = picker.querySelector("summary > span:first-child");
     if (!list) return;
 
     const archRank = (asset) => {
@@ -486,47 +515,95 @@
       return ARCH_ORDER[asset.arch] ?? 9;
     };
 
-    const sorted = [...assets].sort(
-      (a, b) =>
-        (OS_ORDER[a.os] ?? 9) - (OS_ORDER[b.os] ?? 9) ||
-        archRank(a) - archRank(b) ||
-        (FORMAT_ORDER[a.format] ?? 9) - (FORMAT_ORDER[b.format] ?? 9) ||
-        a.name.localeCompare(b.name)
-    );
+    const sortAssets = (items) =>
+      [...items].sort(
+        (a, b) =>
+          (OS_ORDER[a.os] ?? 9) - (OS_ORDER[b.os] ?? 9) ||
+          archRank(a) - archRank(b) ||
+          (FORMAT_ORDER[a.format] ?? 9) - (FORMAT_ORDER[b.format] ?? 9) ||
+          a.name.localeCompare(b.name)
+      );
 
-    list.replaceChildren();
+    const osLabel = platform && OS_LABELS[platform.os] ? OS_LABELS[platform.os] : "";
+    const osAssets =
+      platform && platform.os && platform.os !== "unknown"
+        ? assets.filter((asset) => assetMatchesOs(asset, platform.os))
+        : [];
+    const canFilterByOs = osAssets.length > 0 && osAssets.length < assets.length;
+    const otherCount = assets.length - osAssets.length;
+    let showAll = !canFilterByOs;
 
-    sorted.forEach((asset) => {
-      const isRecommended = Boolean(recommended) && recommended === asset.url;
-      const link = document.createElement("a");
-      link.className = "download-option";
-      link.href = asset.url;
-      link.setAttribute("download", asset.name);
-      if (isRecommended) {
-        link.classList.add("is-recommended");
-        link.setAttribute("aria-current", "true");
+    let toggle = picker.querySelector("[data-download-toggle]");
+    if (canFilterByOs && !toggle) {
+      toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "download-options__toggle";
+      toggle.setAttribute("data-download-toggle", "");
+      list.after(toggle);
+    }
+
+    const renderList = () => {
+      const visible = showAll ? sortAssets(assets) : sortAssets(osAssets);
+      list.replaceChildren();
+
+      visible.forEach((asset) => {
+        const isRecommended = Boolean(recommended) && recommended === asset.url;
+        const link = document.createElement("a");
+        link.className = "download-option";
+        link.href = asset.url;
+        link.setAttribute("download", asset.name);
+        if (isRecommended) {
+          link.classList.add("is-recommended");
+          link.setAttribute("aria-current", "true");
+        }
+
+        const label = document.createElement("span");
+        label.className = "download-option__label";
+        label.textContent = assetName(asset);
+
+        if (isRecommended) {
+          const tag = document.createElement("span");
+          tag.className = "download-option__tag";
+          tag.textContent = "Best match";
+          label.appendChild(tag);
+        }
+
+        const meta = document.createElement("span");
+        meta.className = "download-option__meta";
+        meta.textContent = [formatLabel(asset), formatSize(asset.size)].filter(Boolean).join(" · ");
+
+        link.append(label, meta);
+        list.appendChild(link);
+      });
+
+      if (summaryTitle) {
+        summaryTitle.textContent =
+          !showAll && osLabel ? `${osLabel} downloads` : "All downloads";
       }
-
-      const label = document.createElement("span");
-      label.className = "download-option__label";
-      label.textContent = assetName(asset);
-
-      if (isRecommended) {
-        const tag = document.createElement("span");
-        tag.className = "download-option__tag";
-        tag.textContent = "Best match";
-        label.appendChild(tag);
+      if (count) {
+        count.textContent = `${visible.length} ${visible.length === 1 ? "file" : "files"}`;
       }
+      if (toggle) {
+        if (canFilterByOs) {
+          toggle.hidden = false;
+          toggle.setAttribute("aria-expanded", String(showAll));
+          toggle.textContent = showAll
+            ? `Show ${osLabel} only`
+            : `Show other operating systems (+${otherCount})`;
+        } else {
+          toggle.hidden = true;
+        }
+      }
+    };
 
-      const meta = document.createElement("span");
-      meta.className = "download-option__meta";
-      meta.textContent = [formatLabel(asset), formatSize(asset.size)].filter(Boolean).join(" · ");
+    if (toggle) {
+      toggle.onclick = () => {
+        showAll = !showAll;
+        renderList();
+      };
+    }
 
-      link.append(label, meta);
-      list.appendChild(link);
-    });
-
-    if (count) count.textContent = `${assets.length} files`;
+    renderList();
     picker.hidden = false;
   }
 
@@ -610,9 +687,9 @@
     }
 
     if (result.status !== "error" && result.status !== "chooser") {
-      buildPicker(picker, assets, kind, recommended);
+      buildPicker(picker, assets, platform, kind, recommended);
     } else if (result.status === "chooser") {
-      buildPicker(picker, assets, kind, null);
+      buildPicker(picker, assets, platform, kind, null);
     }
   }
 

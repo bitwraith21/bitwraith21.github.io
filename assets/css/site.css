@@ -1564,7 +1564,8 @@ footer,
 }
 
 .download-options summary:focus-visible,
-.download-option:focus-visible {
+.download-option:focus-visible,
+.download-options__toggle:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
   border-radius: 4px;
@@ -1578,6 +1579,35 @@ footer,
   display: grid;
   gap: 7px;
   margin-top: 12px;
+}
+
+.download-options__toggle {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.22);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 0.25s var(--ease), text-decoration-color 0.25s var(--ease);
+}
+
+.download-options__toggle[hidden] {
+  display: none;
+}
+
+.download-options__toggle:hover {
+  color: var(--accent);
+  text-decoration-color: rgba(var(--accent-rgb), 0.65);
 }
 
 .download-option {
